@@ -1,0 +1,636 @@
+{
+  "metric": "LVIS bbox Fixed AP, per-category cap 10000, AP in points (0-100)",
+  "images": 4809,
+  "evaluable_categories": 804,
+  "frequency_groups": {
+    "r": {
+      "evaluated": 70,
+      "population": 337,
+      "pytorch_ap": 11.28242559774749,
+      "jittor_ap": 9.041296489669897,
+      "delta": -2.241129108077594,
+      "contribution_to_overall_AP": -0.1951231810515318
+    },
+    "c": {
+      "evaluated": 345,
+      "population": 461,
+      "pytorch_ap": 11.30942864493359,
+      "jittor_ap": 11.058392701758608,
+      "delta": -0.25103594317498124,
+      "contribution_to_overall_AP": -0.10772064725792106
+    },
+    "f": {
+      "evaluated": 389,
+      "population": 405,
+      "pytorch_ap": 15.372674991833012,
+      "jittor_ap": 15.255251891342196,
+      "delta": -0.11742310049081499,
+      "contribution_to_overall_AP": -0.05681291802354108
+    }
+  },
+  "prediction_hashes": {
+    "original_pytorch": "934c75ce5c1a50d4d0abe839caba52adbb0fa6eb569a10013f409d40169b37ff",
+    "repaired_native_jittor": "94f873ff0f6a6e9f4bbb0e68584cac803bb16368b6f323e4fa505b27c40b4ee3"
+  },
+  "improved": 9,
+  "declined": 13,
+  "tied": 48,
+  "both_zero": 47,
+  "selected_cases": {
+    "clementine": {
+      "gt_images": [
+        446117
+      ],
+      "pytorch": {
+        "0.50": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.55": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.60": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.65": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.70": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.75": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.80": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.85": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.90": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        },
+        "0.95": {
+          "first_tp_rank": 1,
+          "score": 0.00862,
+          "image_id": 446117
+        }
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.55": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.60": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.65": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.70": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.75": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.80": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.85": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.90": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        },
+        "0.95": {
+          "first_tp_rank": 3,
+          "score": 0.00463,
+          "image_id": 446117
+        }
+      }
+    },
+    "martini": {
+      "gt_images": [
+        21167
+      ],
+      "pytorch": {
+        "0.50": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.55": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.60": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.65": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.70": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.75": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.80": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.85": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.90": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        },
+        "0.95": {
+          "first_tp_rank": 1,
+          "score": 0.00719,
+          "image_id": 21167
+        }
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.55": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.60": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.65": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.70": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.75": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.80": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.85": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.90": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        },
+        "0.95": {
+          "first_tp_rank": 2,
+          "score": 0.01146,
+          "image_id": 21167
+        }
+      }
+    },
+    "piggy_bank": {
+      "gt_images": [
+        556193
+      ],
+      "pytorch": {
+        "0.50": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.55": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.60": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.65": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.70": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.75": {
+          "first_tp_rank": 1,
+          "score": 0.00326,
+          "image_id": 556193
+        },
+        "0.80": null,
+        "0.85": null,
+        "0.90": null,
+        "0.95": null
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 3,
+          "score": 0.00209,
+          "image_id": 556193
+        },
+        "0.55": {
+          "first_tp_rank": 3,
+          "score": 0.00209,
+          "image_id": 556193
+        },
+        "0.60": {
+          "first_tp_rank": 3,
+          "score": 0.00209,
+          "image_id": 556193
+        },
+        "0.65": {
+          "first_tp_rank": 3,
+          "score": 0.00209,
+          "image_id": 556193
+        },
+        "0.70": {
+          "first_tp_rank": 3,
+          "score": 0.00209,
+          "image_id": 556193
+        },
+        "0.75": null,
+        "0.80": null,
+        "0.85": null,
+        "0.90": null,
+        "0.95": null
+      }
+    },
+    "crape": {
+      "gt_images": [
+        544565
+      ],
+      "pytorch": {
+        "0.50": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.55": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.60": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.65": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.70": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.75": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.80": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.85": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.90": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        },
+        "0.95": {
+          "first_tp_rank": 2,
+          "score": 0.00279,
+          "image_id": 544565
+        }
+      },
+      "jittor": {
+        "0.50": null,
+        "0.55": null,
+        "0.60": null,
+        "0.65": null,
+        "0.70": null,
+        "0.75": null,
+        "0.80": null,
+        "0.85": null,
+        "0.90": null,
+        "0.95": null
+      }
+    },
+    "pool_table": {
+      "gt_images": [
+        302536
+      ],
+      "pytorch": {
+        "0.50": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.55": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.60": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.65": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.70": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.75": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.80": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.85": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.90": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        },
+        "0.95": {
+          "first_tp_rank": 3,
+          "score": 0.00355,
+          "image_id": 302536
+        }
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.55": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.60": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.65": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.70": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.75": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.80": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.85": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.90": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        },
+        "0.95": {
+          "first_tp_rank": 7,
+          "score": 0.00177,
+          "image_id": 302536
+        }
+      }
+    },
+    "vinegar": {
+      "gt_images": [
+        109916
+      ],
+      "pytorch": {
+        "0.50": null,
+        "0.55": null,
+        "0.60": null,
+        "0.65": null,
+        "0.70": null,
+        "0.75": null,
+        "0.80": null,
+        "0.85": null,
+        "0.90": null,
+        "0.95": null
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.55": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.60": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.65": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.70": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.75": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.80": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.85": {
+          "first_tp_rank": 3,
+          "score": 0.00107,
+          "image_id": 109916
+        },
+        "0.90": null,
+        "0.95": null
+      }
+    },
+    "cargo_ship": {
+      "gt_images": [
+        458223
+      ],
+      "pytorch": {
+        "0.50": null,
+        "0.55": null,
+        "0.60": null,
+        "0.65": null,
+        "0.70": null,
+        "0.75": null,
+        "0.80": null,
+        "0.85": null,
+        "0.90": null,
+        "0.95": null
+      },
+      "jittor": {
+        "0.50": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.55": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.60": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.65": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.70": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.75": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.80": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.85": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.90": {
+          "first_tp_rank": 3,
+          "score": 0.00219,
+          "image_id": 458223
+        },
+        "0.95": null
+      }
+    }
+  }
+}

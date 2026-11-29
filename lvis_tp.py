@@ -389,7 +389,16 @@ def reference_ap(gt,dets,ids):
     return {k:float(v)*100 for k,v in ev.results.items() if k.startswith("AP")}
 
 
-def fixed_ap_in_batches(gt, ids, ranked, split, scores, rows, image_ids, category_batch):
+def rank_predictions(rows):
+    """Use the author JSON's rounded scores and stable within-class ranking."""
+    class_ids = rows[:, 5].astype(np.int32) + 1
+    scores = np.fromiter((round(float(s), 5) for s in rows[:, 4]), dtype=np.float64, count=len(rows))
+    ranked = np.lexsort((-scores, class_ids))
+    split = np.searchsorted(class_ids[ranked], np.arange(1, 1205))
+    return ranked, split, scores
+
+
+def fixed_ap_in_batches(gt, ids, ranked, split, scores, rows, image_ids, category_batch, on_batch=None):
     """Evaluate independently by category, then run LVIS's own summary on the joined precision array."""
     from copy import copy
     from collections import defaultdict
@@ -433,6 +442,8 @@ def fixed_ap_in_batches(gt, ids, ranked, split, scores, rows, image_ids, categor
         ev.params.max_dets = -1
         ev.evaluate()
         ev.accumulate()
+        if on_batch is not None:
+            on_batch(ev)
         precisions.append(ev.eval["precision"])
         recalls.append(ev.eval["recall"])
         del ev
@@ -466,11 +477,7 @@ def score(args):
     if ids.tolist()!=[r[0] for r in records] or len(rows)!=sum(counts):
         raise ValueError("Incomplete predictions")
     image_ids=np.repeat(ids,counts)
-    class_ids=rows[:,5].astype(np.int32)+1
-    # Official predictions.json rounds scores before stable per-category ranking.
-    scores=np.fromiter((round(float(s),5) for s in rows[:,4]),dtype=np.float64,count=len(rows))
-    ranked=np.lexsort((-scores,class_ids))
-    split=np.searchsorted(class_ids[ranked],np.arange(1,1205))
+    ranked, split, scores = rank_predictions(rows)
     metrics, eligible_count, kept_counts = fixed_ap_in_batches(
         gt, ids, ranked, split, scores, rows, image_ids, args.category_batch)
     if smoke:

@@ -15,6 +15,8 @@ from geometry import (Instances, LetterBox, Mosaic, RandomFlip, RandomHSV, Rando
                       RandomPerspective, polygons2masks, resample_segments, segments2boxes, xywh2xyxy)
 from native_metrics import Evaluator
 
+SEG_MASK_RATIO = 4
+
 
 def read_targets(path, segmentation, single):
     boxes, classes, polygons = [], [], []
@@ -135,8 +137,8 @@ class CocoView:
         result = dict(img=np.ascontiguousarray(im[:, :, ::-1].transpose(2, 0, 1)),
                       cls=sample["cls"].astype(np.float32).reshape(-1, 1))
         if self.segment:
-            result["masks"] = (polygons2masks((h,w), instances.segments, 1, 4) if len(instances)
-                               else np.zeros((0,h//4,w//4), np.uint8))
+            result["masks"] = (polygons2masks((h,w), instances.segments, 1, SEG_MASK_RATIO) if len(instances)
+                               else np.zeros((0,h//SEG_MASK_RATIO,w//SEG_MASK_RATIO), np.uint8))
         instances.normalize(w, h)
         result["bboxes"] = instances.bboxes
         if train and stage in ("TP", "SEG"):

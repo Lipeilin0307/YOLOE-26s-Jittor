@@ -53,6 +53,13 @@ python verify.py --data "$DATA" --assets "$ASSETS" --out "$RUN"
 
 以上命令从本目录执行。运行目录保存每阶段的权重和重新加载后的验证结果。
 
+如果已有正式 SEG 最佳权重，可以直接在准备好的 200 张验证划分上重载它。该命令与四阶段验权共用同一个 SEG 验证器，从检查点读取训练时的输入尺寸、`overlap_mask` 和 `mask_ratio`。结果写入 `--out` 下的 `seg-summary.json`，包含权重 SHA-256、实际掩码设置和 OpenCV、NumPy 版本。
+
+```bash
+python verify.py --seg-weights /path/to/SEG/weights/best.pt \
+  --data data/smoke200 --assets "$ASSETS" --out runs/seg-reload-200 --batch 2 --device 0
+```
+
 切换到 2 万张时，将数据准备命令改为 `--profile full`，为 `DATA` 与 `RUN` 使用新目录，并提供 2 万张训练图与 5,000 张验证图。训练入口从数据目录读取配置与轮数。准备数据时优先使用硬链接，跨文件系统时复制图片。已有 TP 后可以用 `--stages VP PF SEG` 单独启动尚未执行的分支。训练入口会保护已有的阶段目录。
 
 ## 产物与验收

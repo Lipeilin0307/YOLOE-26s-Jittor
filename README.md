@@ -4,6 +4,8 @@ YOLOE 开放词汇检测与实例分割的 Jittor 实现。基于 YOLOE-26s，�
 
 ## 结果
 
+从已有基线权重或从头训练开始，可以在本地生成双框架预测、交叉验证 COCO 掩码，并复算 LVIS 各稀有类的贡献。[权重和预测准备、200 张验收及全量复算命令](docs/reproduce-audits.md)
+
 ### LVIS 零样本文本提示检测
 
 ![LVIS 文本提示检测。原论文 v8s 和 11s 分别为 27.9、27.5 AP，26s 端到端报告值为 29.9。同一官方权重在两框架均为 30.221；COCO 20k 自训后 PyTorch 为 13.273，Jittor 为 12.913。](docs/figures/lvis-text-prompt.png)
@@ -11,6 +13,16 @@ YOLOE 开放词汇检测与实例分割的 Jittor 实现。基于 YOLOE-26s，�
 原始 YOLOE 论文报告的是 v8s 和 11s 的非端到端结果。与本仓库型号和检测头对应的文献参照来自后续 YOLO26 技术报告：26s 在开放词汇训练配方下达到 **29.9 AP**。[YOLOE 原论文表 1](https://arxiv.org/html/2503.07465v1#S4.T1) · [YOLO26 技术报告表 12](https://arxiv.org/html/2606.03748v1#S4.T12)
 
 在 LVIS minival 的 4,809 张图、1,203 个类别上，同一份官方权重经 PyTorch 和 Jittor 推理，bbox Fixed AP 分别为 **30.220828** 和 **30.220837**。在 COCO 20k 上分别训练 TP 后，PyTorch 为 **13.273**，Jittor 为 **12.913**。因此在本次实验中，Jittor 自训权重距同配置 PyTorch **0.360 AP**，距技术报告的大规模训练结果 **16.987 AP**。[同权重复测](verification/yoloe26-official-lvis.json) · [COCO 20k 自训对照](verification/lvis-coco20k-release.json)
+
+在 minival 有标注、可计分的 70 个稀有类上，PyTorch 的 APr 为 **11.282**，Jittor 为 **9.041**，相差 **−2.241 点**。13 类下降，9 类上升，48 类持平。稀有类合计贡献了总 AP 差值中的 −0.195 点，约占 54%。下列三类各只有一个标注实例，合计贡献 −2.286 个 APr 点，其余 67 类合计回补 0.045 点。
+
+| 稀有类 | PyTorch 类别 AP | Jittor 类别 AP | 正确检测在本类预测中的置信度排名 |
+| --- | ---: | ---: | --- |
+| clementine（小柑橘） | 100.000 | 33.333 | 各 IoU 阈值均从第 1 降至第 3 |
+| martini（马提尼） | 100.000 | 50.000 | 各 IoU 阈值均从第 1 降至第 2 |
+| piggy_bank（存钱罐） | 60.000 | 16.667 | IoU 0.50 时从第 1 降至第 3，IoU 0.75 时仅 PyTorch 命中 |
+
+小样本使单次排序或定位变化对 APr 的影响较大。也有类别在 Jittor 上得分更高，例如 cargo_ship 的类别 AP 增加 30.000 点，vinegar 增加 26.667 点。[70 类完整明细](verification/lvis-rare-classes.csv) · [逐阈值排名与图像 ID](verification/lvis-rare-minival.json) · [各类对 APr 的贡献图](docs/figures/lvis-rare-contributions.png)
 
 ### COCO 四阶段训练与最佳权重
 
@@ -26,7 +38,13 @@ YOLOE 开放词汇检测与实例分割的 Jittor 实现。基于 YOLOE-26s，�
 | VP 视觉提示检测 | 32.774 | 32.662 | −0.112 |
 | PF 单类检测 | 45.248 | 45.046 | −0.202 |
 | PF 80 类检索 | 41.195 | 41.117 | −0.078 |
-| SEG 实例分割（掩码） | 29.410 | 30.650 | +1.240 |
+| SEG 实例分割（独立实例掩码） | 30.557 | 30.655 | +0.097 |
+
+SEG 主表使用独立实例掩码，交叠像素可同时属于多个实例（`overlap_mask=False`，`mask_ratio=4`）。旧记录 **29.410 / 30.650（+1.240）** 中，PyTorch 独立验证器漏读了训练时的掩码设置。固定 PyTorch 预测，只改变交叠处理，5,000 张上的 mask AP 从 29.417 升至 30.557，变化 **1.140 点**。两边统一使用 COCO 原始标注和原图分辨率，再用 pycocotools 独立评分，得到 **30.621 / 30.695（+0.074）**。[5,000 张交叉矩阵与 COCO API 复核](verification/seg-mask-audit.json)
+
+正式入口另用两份 COCO 20k 最佳权重，在原 200 张验证图上重新推理。输入为 640、batch 为 2，统一使用全量交叉评测的 OpenCV 5.0.0 时，PyTorch / Jittor 分别为 **38.984 / 38.577**，各自重现交叉评测结果。统一使用 OpenCV 4.10.0 时为 **38.986 / 38.574**，版本差异会改变边界像素的掩码匹配。[200 张重载记录、权重与清单哈希](verification/seg-mask-audit.json)
+
+Jittor 的复测命令为 `python evaluate.py --stage SEG --data data/smoke200 --imgsz 640 --batch 2 --device cpu`。PyTorch 使用同一数据目录和该框架的 SEG 最佳权重。[PyTorch 重载命令](reference/pytorch/README.md#运行)
 
 ## 快速开始：在一张图上尝试文本提示
 

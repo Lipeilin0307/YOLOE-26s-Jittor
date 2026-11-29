@@ -3,10 +3,12 @@ import argparse
 import json
 from pathlib import Path
 
+import cv2
 import jittor as jt
+import numpy as np
 
 from fetch_weights import ASSETS, PRESETS, ROOT, fetch
-from native_data import NativeWorker
+from native_data import NativeWorker, SEG_MASK_RATIO
 from train import STAGES, YOLOE26, evaluate, stage_config
 
 
@@ -24,8 +26,12 @@ def run(args):
             metrics["coco80"] = evaluate(model, worker, cfg, vocab=True)
     finally:
         worker.close()
-    return {"stage": args.stage, "images": cfg["nval"], "size": cfg["size"],
-            "val_sha256": cfg["val_sha"], "weights_sha256": ASSETS[args.stage]["sha256"], "metrics": metrics}
+    result = {"stage": args.stage, "images": cfg["nval"], "size": cfg["size"],
+              "val_sha256": cfg["val_sha"], "weights_sha256": ASSETS[args.stage]["sha256"], "metrics": metrics}
+    if args.stage == "SEG":
+        result["mask_settings"] = dict(overlap_mask=False, mask_ratio=SEG_MASK_RATIO)
+        result["scoring_versions"] = dict(opencv=cv2.__version__, numpy=np.__version__)
+    return result
 
 
 if __name__ == "__main__":

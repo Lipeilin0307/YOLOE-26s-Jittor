@@ -1,0 +1,113 @@
+{
+  "metric": "COCO mask AP50-95 in points (0-100); delta = Jittor minus PyTorch",
+  "weights_sha256": {
+    "pytorch": "19424226052d3032daccf2a3230991c21bbca233276d6f2550173af42248824b",
+    "jittor": "434477378f383e6adb9a62580a696008c293350eaa445cab520e198eec650274"
+  },
+  "reloaded_200": {
+    "val_sha256": "741fd1c51da7d7aa19c734a662e1d6778590bf2bde0120821a73c9f95c58e9f3",
+    "images": 200,
+    "size": 640,
+    "batch": 2,
+    "overlap_mask": false,
+    "mask_ratio": 4,
+    "pytorch_entry": "reference/pytorch/verify.py --seg-weights",
+    "pytorch_device": "NVIDIA GeForce RTX 5090",
+    "jittor_entry": "evaluate.py --stage SEG",
+    "jittor_device": "CPU",
+    "by_opencv": {
+      "5.0.0": {
+        "pytorch_mask_ap": 38.98396014835075,
+        "jittor_mask_ap": 38.577012021123544,
+        "delta": -0.4069481272272024,
+        "pytorch_numpy": "2.2.6",
+        "jittor_numpy": "1.23.5"
+      },
+      "4.10.0": {
+        "pytorch_mask_ap": 38.985525918282356,
+        "jittor_mask_ap": 38.57372137573266,
+        "delta": -0.411804542549693,
+        "pytorch_numpy": "2.2.6",
+        "jittor_numpy": "1.23.5"
+      }
+    },
+    "opencv_boundary_examples": {
+      "000000502737": {
+        "class_index": 41,
+        "changed_gt_pixels_for_class": 2,
+        "detection_index": 0,
+        "iou_opencv_4_10": 0.5495715737342834,
+        "iou_opencv_5": 0.5500203967094421
+      },
+      "000000578545": {
+        "class_index": 73,
+        "changed_gt_pixels_for_class": 4,
+        "detection_index": 13,
+        "iou_opencv_4_10": 0.8509687185287476,
+        "iou_opencv_5": 0.8450074791908264
+      }
+    }
+  },
+  "crossed_5000": {
+    "val_sha256": "612097d209d870b260f9b4cb9c5ccdc32586da617ccf0f25c0627e60f8877285",
+    "images": 5000,
+    "size": 640,
+    "scoring_opencv": "5.0.0",
+    "mask_ratio": 4,
+    "prediction_stream_sha256": {
+      "pytorch": "591f80d6f35c45ba801f7a17f8e8e742f617c0935795bd8e590c8a91bc7b938c",
+      "jittor": "942a7724dae0565ca590f8d25e4e1b687930ac635bce87e3e86e47d2dbb1a882"
+    },
+    "mask_ap": {
+      "reference_exclusive": {
+        "pytorch_mask_ap": 29.41731947189329,
+        "jittor_mask_ap": 29.43075954138149,
+        "delta": 0.01344006948820109
+      },
+      "native_independent": {
+        "pytorch_mask_ap": 30.557388367442726,
+        "jittor_mask_ap": 30.654802359215367,
+        "delta": 0.09741399177264043
+      },
+      "reference_independent": {
+        "pytorch_mask_ap": 30.557388367442726,
+        "jittor_mask_ap": 30.654802359215367,
+        "delta": 0.09741399177264043
+      },
+      "reference_native_targets": {
+        "pytorch_mask_ap": 30.557388367442726,
+        "jittor_mask_ap": 30.654802359215367,
+        "delta": 0.09741399177264043
+      }
+    },
+    "images_with_overlap_pixel_loss": 3764,
+    "instance_pixels_removed_at_mask_resolution": 1979362,
+    "native_vs_reference_independent_mismatches": {
+      "pixels": [],
+      "boxes": [],
+      "classes": [],
+      "masks": []
+    }
+  },
+  "cocoapi_5000": {
+    "images": 5000,
+    "metrics": {
+      "pytorch": {
+        "detections": 695330,
+        "AP": 30.621328789563037,
+        "AP50": 52.84077961497888,
+        "AP75": 31.1890218824108
+      },
+      "jittor": {
+        "detections": 703902,
+        "AP": 30.69487805782906,
+        "AP50": 52.912721237314656,
+        "AP75": 31.36679279822032
+      }
+    }
+  },
+  "archived_mixed_mask_protocol": {
+    "pytorch": 29.4099231260128,
+    "jittor": 30.649780484995503
+  }
+}
