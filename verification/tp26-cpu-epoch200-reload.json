@@ -1,0 +1,71 @@
+{
+  "replay": {
+    "train": {
+      "images": 200,
+      "steps": 50,
+      "arrays_sha256": "2382f490d72bab60d17e56827988f250548e443d78775acaf0bfa2e2d4cac4a1",
+      "manifest_sha256": "8b90422e1cf6e12e05d07f8b0648d9750dcbdef4a6a3588e570b52c85c3f9f8f",
+      "seed": 20261121
+    },
+    "val": {
+      "images": 200,
+      "steps": 50,
+      "arrays_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+      "manifest_sha256": "741fd1c51da7d7aa19c734a662e1d6778590bf2bde0120821a73c9f95c58e9f3"
+    }
+  },
+  "by_training_engine": {
+    "pytorch": {
+      "checkpoint_sha256": "43a1acf9cc85bab53deaf279318635d8981402dd208c6b16aadfdb6c789c544d",
+      "metrics": {
+        "pytorch": {
+          "seen": 200,
+          "metrics": {
+            "metrics/precision(B)": 0.00632283297334396,
+            "metrics/recall(B)": 0.34809770133079426,
+            "metrics/mAP50(B)": 0.00912584531924017,
+            "metrics/mAP50-95(B)": 0.006881487839858597,
+            "fitness": 0.006881487839858597
+          },
+          "checkpoint_sha256": "43a1acf9cc85bab53deaf279318635d8981402dd208c6b16aadfdb6c789c544d"
+        },
+        "jittor": {
+          "seen": 200,
+          "metrics": {
+            "metrics/precision(B)": 0.00632283297334396,
+            "metrics/recall(B)": 0.34809770133079426,
+            "metrics/mAP50(B)": 0.00912584531924017,
+            "metrics/mAP50-95(B)": 0.006881487839858597,
+            "fitness": 0.006881487839858597
+          }
+        }
+      }
+    },
+    "jittor": {
+      "checkpoint_sha256": "9bb94c5294d26101e522e648791cf32c189918bd274e12acfd49ec1adc62b6cf",
+      "metrics": {
+        "jittor": {
+          "seen": 200,
+          "metrics": {
+            "metrics/precision(B)": 0.0063237787054042805,
+            "metrics/recall(B)": 0.36700893560665315,
+            "metrics/mAP50(B)": 0.00811399568989112,
+            "metrics/mAP50-95(B)": 0.006035224847678923,
+            "fitness": 0.006035224847678923
+          },
+          "checkpoint_sha256": "9bb94c5294d26101e522e648791cf32c189918bd274e12acfd49ec1adc62b6cf"
+        },
+        "pytorch": {
+          "seen": 200,
+          "metrics": {
+            "metrics/precision(B)": 0.0063237787054042805,
+            "metrics/recall(B)": 0.36700893560665315,
+            "metrics/mAP50(B)": 0.00811399568989112,
+            "metrics/mAP50-95(B)": 0.006035220664964576,
+            "fitness": 0.006035220664964576
+          }
+        }
+      }
+    }
+  }
+}

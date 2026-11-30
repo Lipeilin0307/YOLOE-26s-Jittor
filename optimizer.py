@@ -72,6 +72,25 @@ def muon_denominator(x):
     return rounded_bfloat16(norm + 1e-7)
 
 
+def cpu_clip_norm(vector):
+    """FP32 two-norm in eight accumulation lanes, as in the reference CPU reducer."""
+    return jt.code((1,), "float32", [vector.reshape(-1)], cpu_header="#include <cmath>", cpu_src="""
+        float lanes[8] = {};
+        const int n = in0_shape0;
+        int i = 0;
+        for (; i + 8 <= n; i += 8) {
+            for (int l = 0; l < 8; ++l) {
+                const float x = in0_p[i+l];
+                lanes[l] = std::fma(x, x, lanes[l]);
+            }
+        }
+        volatile float sum = lanes[0];
+        for (int l = 1; l < 8; ++l) sum += lanes[l];
+        for (; i < n; ++i) sum = std::fma(in0_p[i], in0_p[i], float(sum));
+        out0_p[0] = std::sqrt(float(sum));
+    """)
+
+
 def orthogonal(grad, transpose=None):
     shape=tuple(grad.shape); x=grad.reshape(shape[0],-1)
     flip=x.shape[0]>x.shape[1] if transpose is None else transpose
@@ -130,9 +149,9 @@ class Optimizer:
         with jt.no_grad():
             if jt.flags.use_cuda:
                 norm=sum((g*g).sum() for g in self.acc.values()).sqrt()
+            elif self.model.stage == "TP" and all(g.dtype == "float32" for g in self.acc.values()):
+                norm = cpu_clip_norm(jt.concat([cpu_clip_norm(g) for g in self.acc.values()]))
             else:
-                # Small clip coefficient errors can cross BF16 rounding boundaries
-                # for thousands of entries before the first Muon matrix product.
                 norm=sum(g.float64().sqr().sum() for g in self.acc.values()).sqrt().float32()
             clip=(10/(norm+1e-6)).minimum(1.)
             for k,p in self.params.items():

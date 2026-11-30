@@ -1,0 +1,104 @@
+{
+  "experiment": "YOLOE-26s TP, one epoch, COCO 200 train / 200 val",
+  "config": {
+    "init_sha256": "6047e8d4f5b3613cd15a8baf71e03fb7428f6eaec883f16c9d4f7aa86408f416",
+    "raw_text_sha256": "47466ad1fa74e5b8f7bafebfed19e20f940e99f92a0a7aa2e814a36931bd2e19",
+    "seed": 20261121,
+    "device": "cpu",
+    "size": 320,
+    "batch": 4,
+    "optimizer": "MuSGD",
+    "lr": 0.00125,
+    "momentum": 0.9,
+    "decay": 0.0007,
+    "clip_grad_norm": 10,
+    "warmup": 0,
+    "optimizer_steps": 50,
+    "checkpoint": "FP32 EMA",
+    "replay": {
+      "train": {
+        "images": 200,
+        "steps": 50,
+        "arrays_sha256": "2382f490d72bab60d17e56827988f250548e443d78775acaf0bfa2e2d4cac4a1",
+        "manifest_sha256": "8b90422e1cf6e12e05d07f8b0648d9750dcbdef4a6a3588e570b52c85c3f9f8f",
+        "seed": 20261121
+      },
+      "val": {
+        "images": 200,
+        "steps": 50,
+        "arrays_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+        "manifest_sha256": "741fd1c51da7d7aa19c734a662e1d6778590bf2bde0120821a73c9f95c58e9f3"
+      }
+    }
+  },
+  "checkpoints": {
+    "pytorch": "43a1acf9cc85bab53deaf279318635d8981402dd208c6b16aadfdb6c789c544d",
+    "jittor": "9bb94c5294d26101e522e648791cf32c189918bd274e12acfd49ec1adc62b6cf"
+  },
+  "mean_loss": {
+    "dual_loss_per_image": {
+      "pytorch": 5.4980323600769045,
+      "jittor": 5.49401406288147,
+      "delta_jittor_minus_pytorch": -0.0040182971954347835
+    },
+    "box": {
+      "pytorch": 1.566241956949234,
+      "jittor": 1.554389661550522,
+      "delta_jittor_minus_pytorch": -0.011852295398712132
+    },
+    "cls": {
+      "pytorch": 5.036229772567749,
+      "jittor": 5.038205003738403,
+      "delta_jittor_minus_pytorch": 0.0019752311706540127
+    },
+    "l1": {
+      "pytorch": 0.012995087308809161,
+      "jittor": 0.012849629269912838,
+      "delta_jittor_minus_pytorch": -0.00014545803889632301
+    }
+  },
+  "first_batch_loss": {
+    "dual_loss_per_image": {
+      "pytorch": 5.855565547943115,
+      "jittor": 5.855564117431641,
+      "delta_jittor_minus_pytorch": -1.430511474609375e-06
+    },
+    "box": {
+      "pytorch": 0.6134408712387085,
+      "jittor": 0.6134406328201294,
+      "delta_jittor_minus_pytorch": -2.384185791015625e-07
+    },
+    "cls": {
+      "pytorch": 5.932737827301025,
+      "jittor": 5.932735919952393,
+      "delta_jittor_minus_pytorch": -1.9073486328125e-06
+    },
+    "l1": {
+      "pytorch": 0.006381705868989229,
+      "jittor": 0.006381708662956953,
+      "delta_jittor_minus_pytorch": 2.7939677238464355e-09
+    }
+  },
+  "bbox_AP_0_to_100": {
+    "AP50": {
+      "pytorch": 0.9125845319240169,
+      "jittor": 0.811399568989112,
+      "delta_jittor_minus_pytorch": -0.10118496293490487
+    },
+    "AP50-95": {
+      "pytorch": 0.6881487839858597,
+      "jittor": 0.6035224847678923,
+      "delta_jittor_minus_pytorch": -0.08462629921796738
+    }
+  },
+  "validation_head": "one2one",
+  "max_det": 300,
+  "conf": 0.001,
+  "validation_evaluator": "native_metrics.Evaluator",
+  "jittor_source_sha256": {
+    "model.py": "56ba5da9c7d8f5e08bcb16ce2b3b7409bb4e10bfae78ad0701399da4fd6d42ba",
+    "objective.py": "11a2b3a08322807606d0606eb8c3d71d79ad4d0462f993cda141448ffecefa12",
+    "optimizer.py": "24beec9823773f72ec9386abe034e6b34d2516799392770748a3b56ec1dd4211",
+    "train.py": "421b46a688d487206ca7eb8104f632bff7b5be09f7f913f499cc9bf02244d3b6"
+  }
+}

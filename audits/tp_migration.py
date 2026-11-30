@@ -91,6 +91,8 @@ def audit(args, model, manifest, expected_hashes, working):
         elif args.weights26:
             command.extend(("--weights", str(args.weights26.resolve())))
         command.extend(("--caps", "300"))
+        if engine == "pytorch":
+            official_command = command.copy()
         if engine == "jittor" and args.probe_max_det:
             command.append(str(args.probe_max_det))
         print(f"Running {model} {engine}", flush=True)
@@ -115,6 +117,9 @@ def audit(args, model, manifest, expected_hashes, working):
     first = first_failure(trace)
     result = dict(engines=records, baseline_passed=first is None, first_difference=first,
                   trace=trace)
+    if model == "26s" and args.optimizer_control:
+        from audits.tp_optimizer_replay import controls
+        result["optimizer_control"] = controls(args, working, env, official_command, pt)
     if args.probe_max_det:
         altered = jt["evaluation"][str(args.probe_max_det)]
         probe_trace = evaluation(native, altered)
@@ -148,7 +153,11 @@ def main():
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--probe-max-det", type=int, choices=range(1, 300), metavar="1..299")
     parser.add_argument("--strict", action="store_true", help="Also exit nonzero when baseline tolerance is exceeded")
+    parser.add_argument("--optimizer-control", action="store_true",
+                        help="Cross both 26s CPU optimizers with each captured gradient sequence and run a PyTorch thread control")
     args = parser.parse_args()
+    if args.optimizer_control and "26s" not in args.models:
+        parser.error("--optimizer-control requires model 26s")
     if args.out.exists():
         parser.error("--out must name a new report")
     if args.data:
@@ -194,7 +203,8 @@ def run(args):
             print(f"  max_det control verified={result['probe']['verified']}")
     args.out.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print(args.out)
-    if any(not r.get("probe", {}).get("verified", True) or args.strict and not r["baseline_passed"]
+    if any(not r.get("probe", {}).get("verified", True) or not r.get("optimizer_control", {}).get("verified", True)
+           or args.strict and not r["baseline_passed"]
            for r in report["models"].values()):
         return 1
     return 0

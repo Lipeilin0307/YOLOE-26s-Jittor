@@ -1,0 +1,2020 @@
+{
+  "schema": 1,
+  "device": "CPU",
+  "steps": 3,
+  "threads": 2,
+  "replay": {
+    "train": {
+      "images": 200,
+      "steps": 50,
+      "arrays_sha256": "2382f490d72bab60d17e56827988f250548e443d78775acaf0bfa2e2d4cac4a1",
+      "manifest_sha256": "8b90422e1cf6e12e05d07f8b0648d9750dcbdef4a6a3588e570b52c85c3f9f8f",
+      "seed": 20261121
+    },
+    "val": {
+      "images": 200,
+      "steps": 50,
+      "arrays_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+      "manifest_sha256": "741fd1c51da7d7aa19c734a662e1d6778590bf2bde0120821a73c9f95c58e9f3"
+    }
+  },
+  "models": {
+    "26s": {
+      "engines": {
+        "pytorch": {
+          "state_sha256": "92fe7f3c448bc324700d73a6446e268064ab2ae1fa8ea10814e854eac3191e0a",
+          "trainable": 394,
+          "torch": "2.7.1+cu128",
+          "ultralytics": "8.4.216",
+          "train_hashes": [
+            "9e62e20a129f13c5f0041d6adfecd087221b197b49148074604b95d4b4aa8f76",
+            "f1d524d06c55f22950f4f976a417320ccb50753d16c3e0e3cdb8062bb24aaacf",
+            "8ba503e850aa33b1c4c7742a2c1ded1bce8f1f1946e3d75c354d6e5ec62f01a9"
+          ],
+          "val_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+          "weights_sha256": "20b0cd4feec3c9aadc4fa346095be951ff5e843e513d8fbb8dca0e17a5242cad",
+          "graph_sha256": "37edbe23635c3d6f3f966bff65e4dfa20c4b66b6e5fd292e22e1d184236de9ad",
+          "text_sha256": "47466ad1fa74e5b8f7bafebfed19e20f940e99f92a0a7aa2e814a36931bd2e19",
+          "evaluation": {
+            "300": {
+              "config": {
+                "max_det": 300,
+                "confidence": 0.001,
+                "nms_iou": null
+              },
+              "images": 200,
+              "detections": 25859,
+              "ap50": 54.42136605568864,
+              "ap": 40.41467911340569,
+              "predictions_sha256": "8b1244826321efc8bab2544b6a792d9f8eca1c19687d12bf66b107c6219b724d"
+            }
+          }
+        },
+        "jittor": {
+          "state_sha256": "92fe7f3c448bc324700d73a6446e268064ab2ae1fa8ea10814e854eac3191e0a",
+          "trainable": 394,
+          "jittor": "1.3.11.0",
+          "train_hashes": [
+            "9e62e20a129f13c5f0041d6adfecd087221b197b49148074604b95d4b4aa8f76",
+            "f1d524d06c55f22950f4f976a417320ccb50753d16c3e0e3cdb8062bb24aaacf",
+            "8ba503e850aa33b1c4c7742a2c1ded1bce8f1f1946e3d75c354d6e5ec62f01a9"
+          ],
+          "val_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+          "weights_sha256": "20b0cd4feec3c9aadc4fa346095be951ff5e843e513d8fbb8dca0e17a5242cad",
+          "graph_sha256": "37edbe23635c3d6f3f966bff65e4dfa20c4b66b6e5fd292e22e1d184236de9ad",
+          "text_sha256": "47466ad1fa74e5b8f7bafebfed19e20f940e99f92a0a7aa2e814a36931bd2e19",
+          "evaluation": {
+            "300": {
+              "config": {
+                "max_det": 300,
+                "confidence": 0.001,
+                "nms_iou": null
+              },
+              "images": 200,
+              "detections": 25859,
+              "ap50": 54.42138722521609,
+              "ap": 40.41467469131694,
+              "predictions_sha256": "af0c73fcecdec584df7a044afa673395ff51102e0cf581e505113209d0622f38"
+            },
+            "1": {
+              "config": {
+                "max_det": 1,
+                "confidence": 0.001,
+                "nms_iou": null
+              },
+              "images": 200,
+              "detections": 200,
+              "ap50": 19.70250965250965,
+              "ap": 17.41139694868732,
+              "predictions_sha256": "af0c73fcecdec584df7a044afa673395ff51102e0cf581e505113209d0622f38"
+            }
+          }
+        }
+      },
+      "baseline_passed": false,
+      "first_difference": {
+        "step": 1,
+        "stage": "update",
+        "passed": false,
+        "tensors": 394,
+        "failed_count": 13,
+        "rel_l2": 0.01076190439997818,
+        "worst": {
+          "tensor": "update.model.23.cv3.2.2.weight",
+          "rms_error": 6.617685768914983e-07,
+          "max_abs": 2.719089388847351e-05,
+          "tolerance": 3.1392525887453405e-07,
+          "ratio": 2.1080450144853944
+        },
+        "failures": [
+          {
+            "tensor": "update.model.22.m.0.1.attn.proj.conv.weight",
+            "rms_error": 3.4537973516548385e-07,
+            "max_abs": 9.004026651382446e-06,
+            "tolerance": 2.1862962327457714e-07,
+            "ratio": 1.5797481146080607
+          },
+          {
+            "tensor": "update.model.22.m.0.1.attn.qkv.conv.weight",
+            "rms_error": 2.5347441385568054e-07,
+            "max_abs": 1.1965632438659668e-05,
+            "tolerance": 1.9550197316443306e-07,
+            "ratio": 1.296531230620818
+          },
+          {
+            "tensor": "update.model.22.m.0.1.ffn.0.conv.weight",
+            "rms_error": 2.3690168709909924e-07,
+            "max_abs": 1.3185665011405945e-05,
+            "tolerance": 1.900536952268467e-07,
+            "ratio": 1.2464987161461667
+          },
+          {
+            "tensor": "update.model.22.m.0.1.ffn.1.conv.weight",
+            "rms_error": 2.2567743930581748e-07,
+            "max_abs": 6.897374987602234e-06,
+            "tolerance": 1.8741800582925524e-07,
+            "ratio": 1.2041395825725412
+          },
+          {
+            "tensor": "update.model.23.cv3.2.0.0.conv.weight",
+            "rms_error": 5.107296455133732e-07,
+            "max_abs": 1.3191718608140945e-05,
+            "tolerance": 4.492758962621032e-07,
+            "ratio": 1.1367839889977507
+          },
+          {
+            "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+            "rms_error": 8.361944110064217e-07,
+            "max_abs": 1.1857599020004272e-05,
+            "tolerance": 5.86724744917512e-07,
+            "ratio": 1.425190292807546
+          },
+          {
+            "tensor": "update.model.23.cv3.2.2.weight",
+            "rms_error": 6.617685768914983e-07,
+            "max_abs": 2.719089388847351e-05,
+            "tolerance": 3.1392525887453405e-07,
+            "ratio": 2.1080450144853944
+          },
+          {
+            "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+            "rms_error": 2.649939069407506e-07,
+            "max_abs": 6.95791095495224e-06,
+            "tolerance": 2.361935925794868e-07,
+            "ratio": 1.1219352059754608
+          },
+          {
+            "tensor": "update.model.23.one2one_cv2.2.1.conv.weight",
+            "rms_error": 2.2862955179394163e-07,
+            "max_abs": 1.1317431926727295e-05,
+            "tolerance": 2.1882025850898862e-07,
+            "ratio": 1.0448280856251253
+          },
+          {
+            "tensor": "update.model.23.one2one_cv3.2.0.0.conv.weight",
+            "rms_error": 4.6959753578887585e-07,
+            "max_abs": 8.78889113664627e-06,
+            "tolerance": 4.014833903840881e-07,
+            "ratio": 1.1696561975817352
+          },
+          {
+            "tensor": "update.model.23.one2one_cv3.2.1.0.conv.weight",
+            "rms_error": 7.00042748957819e-07,
+            "max_abs": 5.856156349182129e-06,
+            "tolerance": 6.947923205819227e-07,
+            "ratio": 1.0075568313298264
+          },
+          {
+            "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+            "rms_error": 1.0157491261190602e-06,
+            "max_abs": 1.9043684005737305e-05,
+            "tolerance": 5.86650056924163e-07,
+            "ratio": 1.731439576507818
+          },
+          {
+            "tensor": "update.model.23.one2one_cv3.2.2.weight",
+            "rms_error": 5.607812479944037e-07,
+            "max_abs": 2.1010637283325195e-05,
+            "tolerance": 3.145576131711309e-07,
+            "ratio": 1.7827616452866397
+          }
+        ]
+      },
+      "trace": [
+        {
+          "stage": "initialization",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "input",
+          "step": 1,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 1,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 9.235605370343442e-07,
+          "worst": {
+            "tensor": "forward.one2many.boxes",
+            "rms_error": 1.416584079302658e-05,
+            "max_abs": 0.0005064010620117188,
+            "tolerance": 0.0033979504175444273,
+            "ratio": 0.004168936874383149
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 2.489763572385793e-06,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 4.649162292480469e-06,
+            "max_abs": 4.649162292480469e-06,
+            "tolerance": 0.0013955849504470826,
+            "ratio": 0.003331335932643216,
+            "pytorch": 1.3855849504470825,
+            "jittor": 1.385589599609375
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 394,
+          "failed_count": 0,
+          "rel_l2": 3.4875369860156906e-05,
+          "worst": {
+            "tensor": "gradient.model.23.one2one_cv4.2.logit_scale",
+            "rms_error": 1.537613570690155e-06,
+            "max_abs": 1.537613570690155e-06,
+            "tolerance": 4.848107880912721e-06,
+            "ratio": 0.3171574578081952,
+            "pytorch": -0.0003848107880912721,
+            "jittor": -0.00038634840166196227
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "update",
+          "passed": false,
+          "tensors": 394,
+          "failed_count": 13,
+          "rel_l2": 0.01076190439997818,
+          "worst": {
+            "tensor": "update.model.23.cv3.2.2.weight",
+            "rms_error": 6.617685768914983e-07,
+            "max_abs": 2.719089388847351e-05,
+            "tolerance": 3.1392525887453405e-07,
+            "ratio": 2.1080450144853944
+          },
+          "failures": [
+            {
+              "tensor": "update.model.22.m.0.1.attn.proj.conv.weight",
+              "rms_error": 3.4537973516548385e-07,
+              "max_abs": 9.004026651382446e-06,
+              "tolerance": 2.1862962327457714e-07,
+              "ratio": 1.5797481146080607
+            },
+            {
+              "tensor": "update.model.22.m.0.1.attn.qkv.conv.weight",
+              "rms_error": 2.5347441385568054e-07,
+              "max_abs": 1.1965632438659668e-05,
+              "tolerance": 1.9550197316443306e-07,
+              "ratio": 1.296531230620818
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.0.conv.weight",
+              "rms_error": 2.3690168709909924e-07,
+              "max_abs": 1.3185665011405945e-05,
+              "tolerance": 1.900536952268467e-07,
+              "ratio": 1.2464987161461667
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.1.conv.weight",
+              "rms_error": 2.2567743930581748e-07,
+              "max_abs": 6.897374987602234e-06,
+              "tolerance": 1.8741800582925524e-07,
+              "ratio": 1.2041395825725412
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.0.conv.weight",
+              "rms_error": 5.107296455133732e-07,
+              "max_abs": 1.3191718608140945e-05,
+              "tolerance": 4.492758962621032e-07,
+              "ratio": 1.1367839889977507
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+              "rms_error": 8.361944110064217e-07,
+              "max_abs": 1.1857599020004272e-05,
+              "tolerance": 5.86724744917512e-07,
+              "ratio": 1.425190292807546
+            },
+            {
+              "tensor": "update.model.23.cv3.2.2.weight",
+              "rms_error": 6.617685768914983e-07,
+              "max_abs": 2.719089388847351e-05,
+              "tolerance": 3.1392525887453405e-07,
+              "ratio": 2.1080450144853944
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+              "rms_error": 2.649939069407506e-07,
+              "max_abs": 6.95791095495224e-06,
+              "tolerance": 2.361935925794868e-07,
+              "ratio": 1.1219352059754608
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.2.1.conv.weight",
+              "rms_error": 2.2862955179394163e-07,
+              "max_abs": 1.1317431926727295e-05,
+              "tolerance": 2.1882025850898862e-07,
+              "ratio": 1.0448280856251253
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.0.conv.weight",
+              "rms_error": 4.6959753578887585e-07,
+              "max_abs": 8.78889113664627e-06,
+              "tolerance": 4.014833903840881e-07,
+              "ratio": 1.1696561975817352
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.0.conv.weight",
+              "rms_error": 7.00042748957819e-07,
+              "max_abs": 5.856156349182129e-06,
+              "tolerance": 6.947923205819227e-07,
+              "ratio": 1.0075568313298264
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+              "rms_error": 1.0157491261190602e-06,
+              "max_abs": 1.9043684005737305e-05,
+              "tolerance": 5.86650056924163e-07,
+              "ratio": 1.731439576507818
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.2.weight",
+              "rms_error": 5.607812479944037e-07,
+              "max_abs": 2.1010637283325195e-05,
+              "tolerance": 3.145576131711309e-07,
+              "ratio": 1.7827616452866397
+            }
+          ]
+        },
+        {
+          "stage": "input",
+          "step": 2,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 2,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 6.385649768498444e-06,
+          "worst": {
+            "tensor": "forward.one2many.boxes",
+            "rms_error": 9.660429813323408e-05,
+            "max_abs": 0.005148649215698242,
+            "tolerance": 0.003381398088167985,
+            "ratio": 0.028569336000770478
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 7.029268539266123e-06,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 2.47955322265625e-05,
+            "max_abs": 2.47955322265625e-05,
+            "tolerance": 0.0027855391597747803,
+            "ratio": 0.008901519886931799,
+            "pytorch": 2.7755391597747803,
+            "jittor": 2.775563955307007
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 394,
+          "failed_count": 0,
+          "rel_l2": 0.00010505125949057856,
+          "worst": {
+            "tensor": "gradient.model.23.cv4.2.logit_scale",
+            "rms_error": 5.9932470321655273e-05,
+            "max_abs": 5.9932470321655273e-05,
+            "tolerance": 0.000355970395565033,
+            "ratio": 0.16836363660670225,
+            "pytorch": -0.035497039556503296,
+            "jittor": -0.03543710708618164
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "update",
+          "passed": false,
+          "tensors": 394,
+          "failed_count": 30,
+          "rel_l2": 0.013152127636196699,
+          "worst": {
+            "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+            "rms_error": 1.437464073349752e-06,
+            "max_abs": 3.190338611602783e-05,
+            "tolerance": 5.760216682833212e-07,
+            "ratio": 2.4955034723497986
+          },
+          "failures": [
+            {
+              "tensor": "update.model.16.m.0.cv2.conv.weight",
+              "rms_error": 3.952879261278588e-07,
+              "max_abs": 1.953914761543274e-06,
+              "tolerance": 3.933927138903927e-07,
+              "ratio": 1.0048176088944905
+            },
+            {
+              "tensor": "update.model.22.m.0.1.attn.proj.conv.weight",
+              "rms_error": 2.4599237249584104e-07,
+              "max_abs": 4.120171070098877e-06,
+              "tolerance": 2.3179071770719503e-07,
+              "ratio": 1.0612692990000832
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.0.conv.weight",
+              "rms_error": 2.0589344797381277e-07,
+              "max_abs": 7.569789886474609e-06,
+              "tolerance": 2.020957332812445e-07,
+              "ratio": 1.0187916619065045
+            },
+            {
+              "tensor": "update.model.23.cv3.0.1.1.conv.weight",
+              "rms_error": 8.936291163440929e-07,
+              "max_abs": 1.2453645467758179e-05,
+              "tolerance": 7.018394652981503e-07,
+              "ratio": 1.2732671223674603
+            },
+            {
+              "tensor": "update.model.23.cv3.0.2.weight",
+              "rms_error": 5.534319595187802e-07,
+              "max_abs": 3.1229108572006226e-05,
+              "tolerance": 3.7988638289672684e-07,
+              "ratio": 1.4568354761724434
+            },
+            {
+              "tensor": "update.model.23.cv3.1.1.1.conv.weight",
+              "rms_error": 1.1569967562156361e-06,
+              "max_abs": 2.5641173124313354e-05,
+              "tolerance": 7.499972931725086e-07,
+              "ratio": 1.542667909268724
+            },
+            {
+              "tensor": "update.model.23.cv3.1.2.weight",
+              "rms_error": 6.325552477454929e-07,
+              "max_abs": 2.6870518922805786e-05,
+              "tolerance": 4.064930640109297e-07,
+              "ratio": 1.5561280222200418
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.0.conv.weight",
+              "rms_error": 6.114610019711492e-07,
+              "max_abs": 1.0251998901367188e-05,
+              "tolerance": 5.004451223635157e-07,
+              "ratio": 1.2218342724239666
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.1.conv.weight",
+              "rms_error": 5.322003339527499e-07,
+              "max_abs": 2.417154610157013e-05,
+              "tolerance": 4.202632019639225e-07,
+              "ratio": 1.2663500669716894
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.0.conv.weight",
+              "rms_error": 9.1287540042186e-07,
+              "max_abs": 8.793547749519348e-06,
+              "tolerance": 7.78393525949593e-07,
+              "ratio": 1.1727684904729998
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+              "rms_error": 1.1448679310497038e-06,
+              "max_abs": 2.2477004677057266e-05,
+              "tolerance": 6.089717800898323e-07,
+              "ratio": 1.8800016166279805
+            },
+            {
+              "tensor": "update.model.23.cv3.2.2.weight",
+              "rms_error": 7.600157219583646e-07,
+              "max_abs": 2.5910107069648802e-05,
+              "tolerance": 3.262823756032624e-07,
+              "ratio": 2.3293189543357165
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.0.1.conv.weight",
+              "rms_error": 3.381027273414382e-07,
+              "max_abs": 7.934868335723877e-06,
+              "tolerance": 2.3721760293578666e-07,
+              "ratio": 1.4252851523542311
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+              "rms_error": 3.414421626909791e-07,
+              "max_abs": 4.276633262634277e-06,
+              "tolerance": 2.405610839944507e-07,
+              "ratio": 1.419357433136839
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.1.2.weight",
+              "rms_error": 7.564873748200551e-07,
+              "max_abs": 2.4437904357910156e-06,
+              "tolerance": 5.471413605749574e-07,
+              "ratio": 1.3826177827702675
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.2.1.conv.weight",
+              "rms_error": 4.536395772550826e-07,
+              "max_abs": 9.87248495221138e-06,
+              "tolerance": 2.32423545072753e-07,
+              "ratio": 1.9517797868244577
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.0.0.conv.weight",
+              "rms_error": 1.0407731695105085e-06,
+              "max_abs": 6.601214408874512e-06,
+              "tolerance": 6.940539376957089e-07,
+              "ratio": 1.4995566093406565
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.0.1.conv.weight",
+              "rms_error": 7.732071193365601e-07,
+              "max_abs": 2.16066837310791e-05,
+              "tolerance": 6.764329965296463e-07,
+              "ratio": 1.1430653491231226
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.1.1.conv.weight",
+              "rms_error": 8.969422245191063e-07,
+              "max_abs": 1.3548880815505981e-05,
+              "tolerance": 6.214396537219866e-07,
+              "ratio": 1.4433295640969368
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.2.weight",
+              "rms_error": 6.161018285109293e-07,
+              "max_abs": 2.197176218032837e-05,
+              "tolerance": 3.4683639818252756e-07,
+              "ratio": 1.7763470954588134
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.0.0.conv.weight",
+              "rms_error": 8.240265109696709e-07,
+              "max_abs": 7.327646017074585e-06,
+              "tolerance": 6.169651418756591e-07,
+              "ratio": 1.3356127519044538
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.0.1.conv.weight",
+              "rms_error": 5.580764225441754e-07,
+              "max_abs": 9.154900908470154e-06,
+              "tolerance": 5.268190816495591e-07,
+              "ratio": 1.0593322109684111
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.1.1.conv.weight",
+              "rms_error": 7.406132681697253e-07,
+              "max_abs": 1.0253861546516418e-05,
+              "tolerance": 6.403228618165224e-07,
+              "ratio": 1.156624747191894
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.2.weight",
+              "rms_error": 5.027157102451464e-07,
+              "max_abs": 1.7762184143066406e-05,
+              "tolerance": 3.636854233530628e-07,
+              "ratio": 1.3822817137136512
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.0.conv.weight",
+              "rms_error": 4.859417542714292e-07,
+              "max_abs": 8.79121944308281e-06,
+              "tolerance": 4.4953636504022664e-07,
+              "ratio": 1.0809843030784503
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.1.conv.weight",
+              "rms_error": 5.282227605076751e-07,
+              "max_abs": 1.3686716556549072e-05,
+              "tolerance": 3.942702365610131e-07,
+              "ratio": 1.3397479990248589
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.0.conv.weight",
+              "rms_error": 7.513800746064262e-07,
+              "max_abs": 5.856156349182129e-06,
+              "tolerance": 7.347764232517248e-07,
+              "ratio": 1.022596875497478
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+              "rms_error": 1.437464073349752e-06,
+              "max_abs": 3.190338611602783e-05,
+              "tolerance": 5.760216682833212e-07,
+              "ratio": 2.4955034723497986
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.2.weight",
+              "rms_error": 7.827329347223359e-07,
+              "max_abs": 3.0007213354110718e-05,
+              "tolerance": 3.211456300427212e-07,
+              "ratio": 2.4373146058945623
+            },
+            {
+              "tensor": "update.model.23.reprta.m.w12.weight",
+              "rms_error": 1.2296672299480713e-07,
+              "max_abs": 2.4627894163131714e-05,
+              "tolerance": 1.2236202081287887e-07,
+              "ratio": 1.0049419107163406
+            }
+          ]
+        },
+        {
+          "stage": "input",
+          "step": 3,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 3,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 6.29132684343207e-06,
+          "worst": {
+            "tensor": "forward.one2many.boxes",
+            "rms_error": 7.988050955753886e-05,
+            "max_abs": 0.0027780532836914062,
+            "tolerance": 0.0033586350064073018,
+            "ratio": 0.023783623229422075
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 3.097263043425998e-06,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 9.894371032714844e-06,
+            "max_abs": 9.894371032714844e-06,
+            "tolerance": 0.0012162811851501466,
+            "ratio": 0.008134937178604314,
+            "pytorch": 1.2062811851501465,
+            "jittor": 1.2062910795211792
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 394,
+          "failed_count": 0,
+          "rel_l2": 0.0005838933364189932,
+          "worst": {
+            "tensor": "gradient.model.23.one2one_cv4.2.logit_scale",
+            "rms_error": 1.0143034160137177e-05,
+            "max_abs": 1.0143034160137177e-05,
+            "tolerance": 1.3367242015898229e-05,
+            "ratio": 0.7587978244183531,
+            "pytorch": 0.0012367242015898228,
+            "jittor": 0.0012265811674296856
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "update",
+          "passed": false,
+          "tensors": 394,
+          "failed_count": 33,
+          "rel_l2": 0.015415551905056816,
+          "worst": {
+            "tensor": "update.model.23.one2one_cv4.0.bias",
+            "rms_error": 9.5367431640625e-07,
+            "max_abs": 9.5367431640625e-07,
+            "tolerance": 2.52587890625e-07,
+            "ratio": 3.7756137637734386,
+            "pytorch": 1.52587890625e-05,
+            "jittor": 1.621246337890625e-05
+          },
+          "failures": [
+            {
+              "tensor": "update.model.20.conv.weight",
+              "rms_error": 1.583956983812668e-07,
+              "max_abs": 3.941357135772705e-06,
+              "tolerance": 1.5834725970556656e-07,
+              "ratio": 1.0003059015722173
+            },
+            {
+              "tensor": "update.model.22.cv1.conv.weight",
+              "rms_error": 1.9240061131939823e-07,
+              "max_abs": 3.7923455238342285e-06,
+              "tolerance": 1.7877672637535365e-07,
+              "ratio": 1.0762061439442645
+            },
+            {
+              "tensor": "update.model.22.m.0.0.cv2.conv.weight",
+              "rms_error": 2.7674073363158365e-07,
+              "max_abs": 6.875023245811462e-06,
+              "tolerance": 1.8268097567604636e-07,
+              "ratio": 1.5148853492130252
+            },
+            {
+              "tensor": "update.model.22.m.0.1.attn.proj.conv.weight",
+              "rms_error": 5.819323739047124e-07,
+              "max_abs": 6.981194019317627e-06,
+              "tolerance": 2.3601370314045283e-07,
+              "ratio": 2.4656719765055413
+            },
+            {
+              "tensor": "update.model.22.m.0.1.attn.qkv.conv.weight",
+              "rms_error": 4.073197444260417e-07,
+              "max_abs": 7.666647434234619e-06,
+              "tolerance": 2.1416869911114847e-07,
+              "ratio": 1.9018640264264406
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.0.conv.weight",
+              "rms_error": 4.128008074172253e-07,
+              "max_abs": 1.7655547708272934e-05,
+              "tolerance": 2.0714270951916102e-07,
+              "ratio": 1.9928329043076487
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.1.conv.weight",
+              "rms_error": 3.646877841265925e-07,
+              "max_abs": 7.6107680797576904e-06,
+              "tolerance": 2.0055954716865402e-07,
+              "ratio": 1.8183516530375898
+            },
+            {
+              "tensor": "update.model.23.cv3.0.1.0.conv.weight",
+              "rms_error": 1.1392568560624981e-06,
+              "max_abs": 1.465529203414917e-05,
+              "tolerance": 1.0251203288575001e-06,
+              "ratio": 1.1113396388619114
+            },
+            {
+              "tensor": "update.model.23.cv3.0.1.1.conv.weight",
+              "rms_error": 1.1333062074426897e-06,
+              "max_abs": 1.6655772924423218e-05,
+              "tolerance": 7.950434893973454e-07,
+              "ratio": 1.4254644212000935
+            },
+            {
+              "tensor": "update.model.23.cv3.0.2.weight",
+              "rms_error": 8.915018904936469e-07,
+              "max_abs": 3.588944673538208e-05,
+              "tolerance": 4.273190335463613e-07,
+              "ratio": 2.0862676841117698
+            },
+            {
+              "tensor": "update.model.23.cv3.1.1.1.conv.weight",
+              "rms_error": 1.120721145813104e-06,
+              "max_abs": 1.5760771930217743e-05,
+              "tolerance": 7.372909654959369e-07,
+              "ratio": 1.5200527312297307
+            },
+            {
+              "tensor": "update.model.23.cv3.1.2.weight",
+              "rms_error": 8.656971591597895e-07,
+              "max_abs": 2.4536624550819397e-05,
+              "tolerance": 4.0913125058557086e-07,
+              "ratio": 2.1159399530609226
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.0.conv.weight",
+              "rms_error": 7.239380009587228e-07,
+              "max_abs": 1.4596618711948395e-05,
+              "tolerance": 5.199567352215069e-07,
+              "ratio": 1.3923043051847723
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.1.conv.weight",
+              "rms_error": 4.827217578294437e-07,
+              "max_abs": 7.317983545362949e-06,
+              "tolerance": 4.2925286309750844e-07,
+              "ratio": 1.1245626979540713
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.0.conv.weight",
+              "rms_error": 9.545986784874427e-07,
+              "max_abs": 8.925795555114746e-06,
+              "tolerance": 8.100671434859404e-07,
+              "ratio": 1.1784192040915813
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+              "rms_error": 1.183688849557008e-06,
+              "max_abs": 1.9049271941184998e-05,
+              "tolerance": 6.487921936478501e-07,
+              "ratio": 1.8244498949681995
+            },
+            {
+              "tensor": "update.model.23.cv3.2.2.weight",
+              "rms_error": 1.0045431317032147e-06,
+              "max_abs": 4.211626946926117e-05,
+              "tolerance": 3.445101617867074e-07,
+              "ratio": 2.9158592202140787
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.0.2.weight",
+              "rms_error": 7.10815318026284e-07,
+              "max_abs": 3.419816493988037e-06,
+              "tolerance": 7.038979471570805e-07,
+              "ratio": 1.0098272354638078
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+              "rms_error": 3.0027954245833357e-07,
+              "max_abs": 4.791654646396637e-06,
+              "tolerance": 2.4969346853441504e-07,
+              "ratio": 1.2025926998444747
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.0.1.conv.weight",
+              "rms_error": 8.026806535253708e-07,
+              "max_abs": 8.240342140197754e-06,
+              "tolerance": 7.129911988195557e-07,
+              "ratio": 1.1257932143542684
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.1.1.conv.weight",
+              "rms_error": 9.907655121808076e-07,
+              "max_abs": 1.757894642651081e-05,
+              "tolerance": 6.710476037089231e-07,
+              "ratio": 1.4764459431861214
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.0.2.weight",
+              "rms_error": 6.125509175319817e-07,
+              "max_abs": 2.1241605281829834e-05,
+              "tolerance": 3.775538295562685e-07,
+              "ratio": 1.622420088419976
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.0.0.conv.weight",
+              "rms_error": 8.78270516444133e-07,
+              "max_abs": 8.78889113664627e-06,
+              "tolerance": 5.786271771176805e-07,
+              "ratio": 1.517852170060639
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.1.1.conv.weight",
+              "rms_error": 7.964213432012384e-07,
+              "max_abs": 1.574680209159851e-05,
+              "tolerance": 6.522978698108653e-07,
+              "ratio": 1.2209473310592935
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.1.2.weight",
+              "rms_error": 4.6822324707716996e-07,
+              "max_abs": 1.4647841453552246e-05,
+              "tolerance": 3.7471785001104673e-07,
+              "ratio": 1.2495354759944495
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.0.conv.weight",
+              "rms_error": 4.2396328066649283e-07,
+              "max_abs": 5.861744284629822e-06,
+              "tolerance": 4.196643685343271e-07,
+              "ratio": 1.0102436910409613
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.1.conv.weight",
+              "rms_error": 5.442938234262147e-07,
+              "max_abs": 2.1058134734630585e-05,
+              "tolerance": 4.081172320013741e-07,
+              "ratio": 1.3336702808578837
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.0.conv.weight",
+              "rms_error": 1.1394040310174912e-06,
+              "max_abs": 1.1719763278961182e-05,
+              "tolerance": 6.923291281158037e-07,
+              "ratio": 1.645754865346221
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+              "rms_error": 1.3814818754428877e-06,
+              "max_abs": 2.3116357624530792e-05,
+              "tolerance": 6.139064233360353e-07,
+              "ratio": 2.250313440175072
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.2.weight",
+              "rms_error": 7.232408448145246e-07,
+              "max_abs": 2.178945578634739e-05,
+              "tolerance": 3.531807366201954e-07,
+              "ratio": 2.047792446823864
+            },
+            {
+              "tensor": "update.model.23.one2one_cv4.0.bias",
+              "rms_error": 9.5367431640625e-07,
+              "max_abs": 9.5367431640625e-07,
+              "tolerance": 2.52587890625e-07,
+              "ratio": 3.7756137637734386,
+              "pytorch": 1.52587890625e-05,
+              "jittor": 1.621246337890625e-05
+            },
+            {
+              "tensor": "update.model.23.reprta.m.w12.weight",
+              "rms_error": 2.007779180133062e-07,
+              "max_abs": 2.7038389816880226e-05,
+              "tolerance": 1.268981286693377e-07,
+              "ratio": 1.5821976267000697
+            },
+            {
+              "tensor": "update.model.23.reprta.m.w3.weight",
+              "rms_error": 1.227980122718962e-07,
+              "max_abs": 8.07188916951418e-06,
+              "tolerance": 1.1893457175803676e-07,
+              "ratio": 1.0324837467924743
+            }
+          ]
+        },
+        {
+          "stage": "eval.input",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "eval.config",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "eval.ap",
+          "step": null,
+          "passed": true,
+          "differences": {},
+          "delta_ap": -4.422088750288822e-06,
+          "delta_ap50": 2.116952745012668e-05
+        }
+      ],
+      "optimizer_control": {
+        "verified": true,
+        "own_replay": [
+          {
+            "source": "pytorch",
+            "step": 1,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.6093188353730916e-07,
+              "ratio": 0.0
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 1,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.6093188353730916e-07,
+              "ratio": 0.0
+            }
+          },
+          {
+            "source": "pytorch",
+            "step": 2,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.3804302642597652e-07,
+              "ratio": 0.0
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 2,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.3804302642597652e-07,
+              "ratio": 0.0
+            }
+          },
+          {
+            "source": "pytorch",
+            "step": 3,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.5125912857596166e-07,
+              "ratio": 0.0
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 3,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0,
+            "worst": {
+              "tensor": "update.model.0.bn.bias",
+              "rms_error": 0.0,
+              "max_abs": 0.0,
+              "tolerance": 1.5125585761958395e-07,
+              "ratio": 0.0
+            }
+          }
+        ],
+        "same_gradients": [
+          {
+            "source": "pytorch",
+            "step": 1,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.003212818426030876,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv3.1.2.weight",
+              "rms_error": 1.752983508460753e-07,
+              "max_abs": 9.335577487945557e-06,
+              "tolerance": 3.354216209965245e-07,
+              "ratio": 0.5226209041780634
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 1,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0034228680121537215,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv3.1.2.weight",
+              "rms_error": 2.0795179868222238e-07,
+              "max_abs": 9.153038263320923e-06,
+              "tolerance": 3.3547020082573304e-07,
+              "ratio": 0.6198815816438112
+            }
+          },
+          {
+            "source": "pytorch",
+            "step": 2,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.003415553753033149,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv2.2.1.conv.weight",
+              "rms_error": 1.2061134008109717e-07,
+              "max_abs": 2.1904706954956055e-06,
+              "tolerance": 2.32423545072753e-07,
+              "ratio": 0.5189290957735953
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 2,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.003583223461005774,
+            "worst": {
+              "tensor": "update.model.23.cv3.2.0.1.conv.weight",
+              "rms_error": 2.5432918866425006e-07,
+              "max_abs": 4.394445568323135e-06,
+              "tolerance": 4.2026437255789667e-07,
+              "ratio": 0.6051647612104284
+            }
+          },
+          {
+            "source": "pytorch",
+            "step": 3,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0034461058669817616,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv3.1.1.1.conv.weight",
+              "rms_error": 4.4687393509202035e-07,
+              "max_abs": 4.393979907035828e-06,
+              "tolerance": 6.522978698108653e-07,
+              "ratio": 0.685076490011522
+            }
+          },
+          {
+            "source": "jittor",
+            "step": 3,
+            "tensors": 394,
+            "passed": true,
+            "failed_count": 0,
+            "rel_l2": 0.0035273185208357103,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+              "rms_error": 1.640321664303564e-07,
+              "max_abs": 1.2218952178955078e-06,
+              "tolerance": 2.4990451274027603e-07,
+              "ratio": 0.6563793691906391
+            }
+          }
+        ],
+        "pytorch_different_gradients": [
+          {
+            "step": 1,
+            "tensors": 394,
+            "passed": false,
+            "failed_count": 13,
+            "rel_l2": 0.010751317035291754,
+            "worst": {
+              "tensor": "update.model.23.cv3.2.2.weight",
+              "rms_error": 6.611661991766954e-07,
+              "max_abs": 2.7008354663848877e-05,
+              "tolerance": 3.1392525887453405e-07,
+              "ratio": 2.106126157376022
+            }
+          },
+          {
+            "step": 2,
+            "tensors": 394,
+            "passed": false,
+            "failed_count": 30,
+            "rel_l2": 0.013156719223490456,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+              "rms_error": 1.435163229600984e-06,
+              "max_abs": 3.190338611602783e-05,
+              "tolerance": 5.760216682833212e-07,
+              "ratio": 2.4915091022150344
+            }
+          },
+          {
+            "step": 3,
+            "tensors": 394,
+            "passed": false,
+            "failed_count": 32,
+            "rel_l2": 0.015413092642506142,
+            "worst": {
+              "tensor": "update.model.23.one2one_cv4.0.bias",
+              "rms_error": 9.5367431640625e-07,
+              "max_abs": 9.5367431640625e-07,
+              "tolerance": 2.52587890625e-07,
+              "ratio": 3.7756137637734386,
+              "pytorch": 1.52587890625e-05,
+              "jittor": 1.621246337890625e-05
+            }
+          }
+        ],
+        "pytorch_threads": {
+          "baseline": 2,
+          "alternate": 1,
+          "trace": [
+            {
+              "forward": {
+                "step": 1,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 3.346618764035219e-07,
+                "worst": {
+                  "tensor": "forward.one2many.boxes",
+                  "rms_error": 5.300823948574475e-06,
+                  "max_abs": 0.0001761913299560547,
+                  "tolerance": 0.0033979504175444273,
+                  "ratio": 0.001560006267662135
+                }
+              },
+              "loss": {
+                "step": 1,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 3.358944741789311e-07,
+                "worst": {
+                  "tensor": "loss.box",
+                  "rms_error": 9.5367431640625e-07,
+                  "max_abs": 9.5367431640625e-07,
+                  "tolerance": 0.0008240830993652344,
+                  "ratio": 0.0011572550354944007,
+                  "pytorch": 0.8140830993652344,
+                  "jittor": 0.814082145690918
+                }
+              },
+              "gradient": {
+                "step": 1,
+                "tensors": 394,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 8.04475895067505e-06,
+                "worst": {
+                  "tensor": "gradient.model.10.m.0.attn.pe.bn.bias",
+                  "rms_error": 4.0981877604512525e-08,
+                  "max_abs": 1.816079020500183e-07,
+                  "tolerance": 1.0003373016239334e-06,
+                  "ratio": 0.040968059011678486
+                }
+              },
+              "update": {
+                "step": 1,
+                "tensors": 394,
+                "passed": false,
+                "failed_count": 4,
+                "rel_l2": 0.007984933652963655,
+                "worst": {
+                  "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+                  "rms_error": 9.8058664794986e-07,
+                  "max_abs": 1.391582190990448e-05,
+                  "tolerance": 5.86724744917512e-07,
+                  "ratio": 1.6712890609168378
+                }
+              }
+            },
+            {
+              "forward": {
+                "step": 2,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 5.711041330236353e-06,
+                "worst": {
+                  "tensor": "forward.one2many.boxes",
+                  "rms_error": 7.932722096083651e-05,
+                  "max_abs": 0.004121541976928711,
+                  "tolerance": 0.003381398088167985,
+                  "ratio": 0.023459888156444595
+                }
+              },
+              "loss": {
+                "step": 2,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 3.3609349121804323e-06,
+                "worst": {
+                  "tensor": "loss.l1",
+                  "rms_error": 7.450580596923828e-07,
+                  "max_abs": 7.450580596923828e-07,
+                  "tolerance": 2.3061152771115306e-05,
+                  "ratio": 0.03230792784242718,
+                  "pytorch": 0.013061152771115303,
+                  "jittor": 0.01306040771305561
+                }
+              },
+              "gradient": {
+                "step": 2,
+                "tensors": 394,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 0.00014482509201175887,
+                "worst": {
+                  "tensor": "gradient.model.23.cv4.2.logit_scale",
+                  "rms_error": 3.4652650356292725e-05,
+                  "max_abs": 3.4652650356292725e-05,
+                  "tolerance": 0.000355970395565033,
+                  "ratio": 0.09734700072821634,
+                  "pytorch": -0.035497039556503296,
+                  "jittor": -0.035462386906147
+                }
+              },
+              "update": {
+                "step": 2,
+                "tensors": 394,
+                "passed": false,
+                "failed_count": 25,
+                "rel_l2": 0.01287303829262964,
+                "worst": {
+                  "tensor": "update.model.23.cv3.2.2.weight",
+                  "rms_error": 9.515259697967301e-07,
+                  "max_abs": 2.8613954782485962e-05,
+                  "tolerance": 3.262823756032624e-07,
+                  "ratio": 2.916265299458657
+                }
+              }
+            },
+            {
+              "forward": {
+                "step": 3,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 7.034429014542591e-06,
+                "worst": {
+                  "tensor": "forward.one2many.boxes",
+                  "rms_error": 0.00014846985649767425,
+                  "max_abs": 0.01903223991394043,
+                  "tolerance": 0.0033586350064073018,
+                  "ratio": 0.04420541565678819
+                }
+              },
+              "loss": {
+                "step": 3,
+                "tensors": 4,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 2.267470245490003e-06,
+                "worst": {
+                  "tensor": "loss.l1",
+                  "rms_error": 1.6205012798309326e-07,
+                  "max_abs": 1.6205012798309326e-07,
+                  "tolerance": 1.86741978302598e-05,
+                  "ratio": 0.008677755770612331,
+                  "pytorch": 0.0086741978302598,
+                  "jittor": 0.008674035780131817
+                }
+              },
+              "gradient": {
+                "step": 3,
+                "tensors": 394,
+                "passed": true,
+                "failed_count": 0,
+                "rel_l2": 0.0005609608610622801,
+                "worst": {
+                  "tensor": "gradient.model.23.one2one_cv4.2.logit_scale",
+                  "rms_error": 9.15501732379198e-06,
+                  "max_abs": 9.15501732379198e-06,
+                  "tolerance": 1.3367242015898229e-05,
+                  "ratio": 0.6848845343641964,
+                  "pytorch": 0.0012367242015898228,
+                  "jittor": 0.0012275691842660308
+                }
+              },
+              "update": {
+                "step": 3,
+                "tensors": 394,
+                "passed": false,
+                "failed_count": 33,
+                "rel_l2": 0.01656911585799578,
+                "worst": {
+                  "tensor": "update.model.23.cv3.2.2.weight",
+                  "rms_error": 1.0661637480454578e-06,
+                  "max_abs": 3.992021083831787e-05,
+                  "tolerance": 3.445101617867074e-07,
+                  "ratio": 3.094723657833755
+                }
+              }
+            }
+          ],
+          "evaluation": {
+            "config": {
+              "max_det": 300,
+              "confidence": 0.001,
+              "nms_iou": null
+            },
+            "images": 200,
+            "detections": 25858,
+            "ap50": 54.42123516984066,
+            "ap": 40.41453636976285,
+            "predictions_sha256": "72282a04133fd5db71d9cac74f1dce7c2122f6ac643f0306bb048a844afac152"
+          }
+        }
+      },
+      "probe": {
+        "verified": true,
+        "first_induced_difference": {
+          "stage": "eval.config",
+          "step": null,
+          "passed": false,
+          "differences": {
+            "max_det": [
+              300,
+              1
+            ]
+          }
+        },
+        "jittor_baseline_vs_probe": [
+          {
+            "stage": "eval.config",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "max_det": [
+                300,
+                1
+              ]
+            }
+          },
+          {
+            "stage": "eval.ap",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "ap": -23.00327774262962,
+              "ap50": -34.71887757270643
+            },
+            "delta_ap": -23.00327774262962,
+            "delta_ap50": -34.71887757270643
+          }
+        ],
+        "pytorch_vs_probed_jittor": [
+          {
+            "stage": "eval.config",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "max_det": [
+                300,
+                1
+              ]
+            }
+          },
+          {
+            "stage": "eval.ap",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "ap": -23.00328216471837,
+              "ap50": -34.71885640317899
+            },
+            "delta_ap": -23.00328216471837,
+            "delta_ap50": -34.71885640317899
+          }
+        ],
+        "first_cross_engine_difference": {
+          "step": 1,
+          "stage": "update",
+          "passed": false,
+          "tensors": 394,
+          "failed_count": 13,
+          "rel_l2": 0.01076190439997818,
+          "worst": {
+            "tensor": "update.model.23.cv3.2.2.weight",
+            "rms_error": 6.617685768914983e-07,
+            "max_abs": 2.719089388847351e-05,
+            "tolerance": 3.1392525887453405e-07,
+            "ratio": 2.1080450144853944
+          },
+          "failures": [
+            {
+              "tensor": "update.model.22.m.0.1.attn.proj.conv.weight",
+              "rms_error": 3.4537973516548385e-07,
+              "max_abs": 9.004026651382446e-06,
+              "tolerance": 2.1862962327457714e-07,
+              "ratio": 1.5797481146080607
+            },
+            {
+              "tensor": "update.model.22.m.0.1.attn.qkv.conv.weight",
+              "rms_error": 2.5347441385568054e-07,
+              "max_abs": 1.1965632438659668e-05,
+              "tolerance": 1.9550197316443306e-07,
+              "ratio": 1.296531230620818
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.0.conv.weight",
+              "rms_error": 2.3690168709909924e-07,
+              "max_abs": 1.3185665011405945e-05,
+              "tolerance": 1.900536952268467e-07,
+              "ratio": 1.2464987161461667
+            },
+            {
+              "tensor": "update.model.22.m.0.1.ffn.1.conv.weight",
+              "rms_error": 2.2567743930581748e-07,
+              "max_abs": 6.897374987602234e-06,
+              "tolerance": 1.8741800582925524e-07,
+              "ratio": 1.2041395825725412
+            },
+            {
+              "tensor": "update.model.23.cv3.2.0.0.conv.weight",
+              "rms_error": 5.107296455133732e-07,
+              "max_abs": 1.3191718608140945e-05,
+              "tolerance": 4.492758962621032e-07,
+              "ratio": 1.1367839889977507
+            },
+            {
+              "tensor": "update.model.23.cv3.2.1.1.conv.weight",
+              "rms_error": 8.361944110064217e-07,
+              "max_abs": 1.1857599020004272e-05,
+              "tolerance": 5.86724744917512e-07,
+              "ratio": 1.425190292807546
+            },
+            {
+              "tensor": "update.model.23.cv3.2.2.weight",
+              "rms_error": 6.617685768914983e-07,
+              "max_abs": 2.719089388847351e-05,
+              "tolerance": 3.1392525887453405e-07,
+              "ratio": 2.1080450144853944
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.1.1.conv.weight",
+              "rms_error": 2.649939069407506e-07,
+              "max_abs": 6.95791095495224e-06,
+              "tolerance": 2.361935925794868e-07,
+              "ratio": 1.1219352059754608
+            },
+            {
+              "tensor": "update.model.23.one2one_cv2.2.1.conv.weight",
+              "rms_error": 2.2862955179394163e-07,
+              "max_abs": 1.1317431926727295e-05,
+              "tolerance": 2.1882025850898862e-07,
+              "ratio": 1.0448280856251253
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.0.0.conv.weight",
+              "rms_error": 4.6959753578887585e-07,
+              "max_abs": 8.78889113664627e-06,
+              "tolerance": 4.014833903840881e-07,
+              "ratio": 1.1696561975817352
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.0.conv.weight",
+              "rms_error": 7.00042748957819e-07,
+              "max_abs": 5.856156349182129e-06,
+              "tolerance": 6.947923205819227e-07,
+              "ratio": 1.0075568313298264
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.1.1.conv.weight",
+              "rms_error": 1.0157491261190602e-06,
+              "max_abs": 1.9043684005737305e-05,
+              "tolerance": 5.86650056924163e-07,
+              "ratio": 1.731439576507818
+            },
+            {
+              "tensor": "update.model.23.one2one_cv3.2.2.weight",
+              "rms_error": 5.607812479944037e-07,
+              "max_abs": 2.1010637283325195e-05,
+              "tolerance": 3.145576131711309e-07,
+              "ratio": 1.7827616452866397
+            }
+          ]
+        }
+      }
+    },
+    "11s": {
+      "engines": {
+        "pytorch": {
+          "state_sha256": "1a087f66b763a63448d1fb0b299c7b4da857a995aeab82591db6d4f30a05a2e9",
+          "trainable": 271,
+          "torch": "2.7.1+cu128",
+          "ultralytics": "8.4.216",
+          "train_hashes": [
+            "9e62e20a129f13c5f0041d6adfecd087221b197b49148074604b95d4b4aa8f76",
+            "f1d524d06c55f22950f4f976a417320ccb50753d16c3e0e3cdb8062bb24aaacf",
+            "8ba503e850aa33b1c4c7742a2c1ded1bce8f1f1946e3d75c354d6e5ec62f01a9"
+          ],
+          "val_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+          "weights_sha256": "f3ce68dfb1c4d9d6a48a218dfda4aa44c46fc28e0aae5aae8c628275b38a1eb7",
+          "graph_sha256": "4178e714863324f9e16cb179d03e0db0d7bb02b79a60bdbe46accea7e08ae2c7",
+          "text_sha256": "7386b5ff39c8bce3423bc2795ae071ba48f14eb9522c3c886b3e88e6d881d404",
+          "evaluation": {
+            "300": {
+              "config": {
+                "max_det": 300,
+                "confidence": 0.001,
+                "nms_iou": 0.7
+              },
+              "images": 200,
+              "detections": 36928,
+              "ap50": 48.298800747969274,
+              "ap": 35.11017962126317,
+              "predictions_sha256": "91d42772c1cf6487fd823c0052a0256bbbee8ec693921f02d9a44a19f9967502"
+            }
+          }
+        },
+        "jittor": {
+          "state_sha256": "1a087f66b763a63448d1fb0b299c7b4da857a995aeab82591db6d4f30a05a2e9",
+          "trainable": 271,
+          "jittor": "1.3.11.0",
+          "train_hashes": [
+            "9e62e20a129f13c5f0041d6adfecd087221b197b49148074604b95d4b4aa8f76",
+            "f1d524d06c55f22950f4f976a417320ccb50753d16c3e0e3cdb8062bb24aaacf",
+            "8ba503e850aa33b1c4c7742a2c1ded1bce8f1f1946e3d75c354d6e5ec62f01a9"
+          ],
+          "val_sha256": "51a7a1ba570e33b1d734ad8386e9d81818e8c6369e6dc9b94e717f7e876e2412",
+          "weights_sha256": "f3ce68dfb1c4d9d6a48a218dfda4aa44c46fc28e0aae5aae8c628275b38a1eb7",
+          "graph_sha256": "4178e714863324f9e16cb179d03e0db0d7bb02b79a60bdbe46accea7e08ae2c7",
+          "text_sha256": "7386b5ff39c8bce3423bc2795ae071ba48f14eb9522c3c886b3e88e6d881d404",
+          "evaluation": {
+            "300": {
+              "config": {
+                "max_det": 300,
+                "confidence": 0.001,
+                "nms_iou": 0.7
+              },
+              "images": 200,
+              "detections": 36927,
+              "ap50": 48.299386654681975,
+              "ap": 35.11054014673136,
+              "predictions_sha256": "9ec396bd6312412417cc3bf342a5fb738491c0ed4d6e63016fe15f13bb867b7f"
+            },
+            "1": {
+              "config": {
+                "max_det": 1,
+                "confidence": 0.001,
+                "nms_iou": 0.7
+              },
+              "images": 200,
+              "detections": 200,
+              "ap50": 20.090001772496098,
+              "ap": 16.656134920923286,
+              "predictions_sha256": "9ec396bd6312412417cc3bf342a5fb738491c0ed4d6e63016fe15f13bb867b7f"
+            }
+          }
+        }
+      },
+      "baseline_passed": true,
+      "first_difference": null,
+      "trace": [
+        {
+          "stage": "initialization",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "input",
+          "step": 1,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 1,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 2,
+          "failed_count": 0,
+          "rel_l2": 2.4493122555053116e-06,
+          "worst": {
+            "tensor": "forward.head.boxes",
+            "rms_error": 3.8196164549269736e-05,
+            "max_abs": 0.00255584716796875,
+            "tolerance": 0.008224506962154531,
+            "ratio": 0.004644188973883936
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 7.91419326156468e-05,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 0.00026476383209228516,
+            "max_abs": 0.00026476383209228516,
+            "tolerance": 0.0015197312927246094,
+            "ratio": 0.17421753000664378,
+            "pytorch": 1.5097312927246094,
+            "jittor": 1.509466528892517
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 0.00011033797690034897,
+          "worst": {
+            "tensor": "gradient.model.23.cv4.0.bias",
+            "rms_error": 0.00011539459228515625,
+            "max_abs": 0.00011539459228515625,
+            "tolerance": 0.0017680296132564545,
+            "ratio": 0.0652673413499088,
+            "pytorch": -0.17670296132564545,
+            "jittor": -0.1768183559179306
+          },
+          "failures": []
+        },
+        {
+          "step": 1,
+          "stage": "update",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 0.0005651067235732487,
+          "worst": {
+            "tensor": "update.model.23.cv3.1.0.1.bn.weight",
+            "rms_error": 5.268356063861754e-09,
+            "max_abs": 5.960464477539063e-08,
+            "tolerance": 1.0093209059906003e-07,
+            "ratio": 0.052197036964087395
+          },
+          "failures": []
+        },
+        {
+          "stage": "input",
+          "step": 2,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 2,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 2,
+          "failed_count": 0,
+          "rel_l2": 3.167700097809916e-06,
+          "worst": {
+            "tensor": "forward.head.boxes",
+            "rms_error": 5.228535212080397e-05,
+            "max_abs": 0.002811431884765625,
+            "tolerance": 0.00834369624354455,
+            "ratio": 0.006266449615930915
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 1.030282109948642e-05,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 4.863739013671875e-05,
+            "max_abs": 4.863739013671875e-05,
+            "tolerance": 0.0026230011081695556,
+            "ratio": 0.018542649480868898,
+            "pytorch": 2.6130011081695557,
+            "jittor": 2.612952470779419
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 2.7864908064837025e-05,
+          "worst": {
+            "tensor": "gradient.model.23.cv4.0.bias",
+            "rms_error": 0.0002409219741821289,
+            "max_abs": 0.0002409219741821289,
+            "tolerance": 0.005541720224380493,
+            "ratio": 0.04347422179889305,
+            "pytorch": -0.5540720224380493,
+            "jittor": -0.5543129444122314
+          },
+          "failures": []
+        },
+        {
+          "step": 2,
+          "stage": "update",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 0.00046006364766818924,
+          "worst": {
+            "tensor": "update.model.4.cv2.bn.weight",
+            "rms_error": 1.862645149230957e-09,
+            "max_abs": 2.9802322387695312e-08,
+            "tolerance": 1.0935023746687614e-07,
+            "ratio": 0.017033754954534786
+          },
+          "failures": []
+        },
+        {
+          "stage": "input",
+          "step": 3,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "step": 3,
+          "stage": "forward",
+          "passed": true,
+          "tensors": 2,
+          "failed_count": 0,
+          "rel_l2": 3.3384770190786195e-06,
+          "worst": {
+            "tensor": "forward.head.boxes",
+            "rms_error": 4.712465833376021e-05,
+            "max_abs": 0.0013952255249023438,
+            "tolerance": 0.008251873254733689,
+            "ratio": 0.005710783100882838
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "loss",
+          "passed": true,
+          "tensors": 4,
+          "failed_count": 0,
+          "rel_l2": 0.00016821210986539504,
+          "worst": {
+            "tensor": "loss.cls",
+            "rms_error": 0.0005955696105957031,
+            "max_abs": 0.0005955696105957031,
+            "tolerance": 0.001184013376235962,
+            "ratio": 0.5030091910693179,
+            "pytorch": 1.174013376235962,
+            "jittor": 1.1734178066253662
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "gradient",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 2.4852092545431634e-05,
+          "worst": {
+            "tensor": "gradient.model.23.cv4.0.bias",
+            "rms_error": 0.00027476251125335693,
+            "max_abs": 0.00027476251125335693,
+            "tolerance": 0.0019198939034938813,
+            "ratio": 0.1431133828558629,
+            "pytorch": -0.19188939034938812,
+            "jittor": -0.19216415286064148
+          },
+          "failures": []
+        },
+        {
+          "step": 3,
+          "stage": "update",
+          "passed": true,
+          "tensors": 271,
+          "failed_count": 0,
+          "rel_l2": 0.00035517845491133933,
+          "worst": {
+            "tensor": "update.model.23.cv4.0.logit_scale",
+            "rms_error": 1.4901161193847656e-08,
+            "max_abs": 1.4901161193847656e-08,
+            "tolerance": 2.8462538719177246e-07,
+            "ratio": 0.05235359129720807,
+            "pytorch": 1.8462538719177246e-05,
+            "jittor": 1.8477439880371094e-05
+          },
+          "failures": []
+        },
+        {
+          "stage": "eval.input",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "eval.config",
+          "step": null,
+          "passed": true,
+          "differences": {}
+        },
+        {
+          "stage": "eval.ap",
+          "step": null,
+          "passed": true,
+          "differences": {},
+          "delta_ap": 0.00036052546818865494,
+          "delta_ap50": 0.0005859067127005346
+        }
+      ],
+      "probe": {
+        "verified": true,
+        "first_induced_difference": {
+          "stage": "eval.config",
+          "step": null,
+          "passed": false,
+          "differences": {
+            "max_det": [
+              300,
+              1
+            ]
+          }
+        },
+        "jittor_baseline_vs_probe": [
+          {
+            "stage": "eval.config",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "max_det": [
+                300,
+                1
+              ]
+            }
+          },
+          {
+            "stage": "eval.ap",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "ap": -18.454405225808074,
+              "ap50": -28.209384882185876
+            },
+            "delta_ap": -18.454405225808074,
+            "delta_ap50": -28.209384882185876
+          }
+        ],
+        "pytorch_vs_probed_jittor": [
+          {
+            "stage": "eval.config",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "max_det": [
+                300,
+                1
+              ]
+            }
+          },
+          {
+            "stage": "eval.ap",
+            "step": null,
+            "passed": false,
+            "differences": {
+              "ap": -18.454044700339885,
+              "ap50": -28.208798975473176
+            },
+            "delta_ap": -18.454044700339885,
+            "delta_ap50": -28.208798975473176
+          }
+        ],
+        "first_cross_engine_difference": {
+          "stage": "eval.config",
+          "step": null,
+          "passed": false,
+          "differences": {
+            "max_det": [
+              300,
+              1
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tolerances": {
+    "rms_absolute_relative": {
+      "forward": [
+        0.0001,
+        0.001
+      ],
+      "loss": [
+        1e-05,
+        0.001
+      ],
+      "gradient": [
+        1e-06,
+        0.01
+      ],
+      "update": [
+        1e-07,
+        0.01
+      ]
+    },
+    "ap_points": 0.1
+  }
+}

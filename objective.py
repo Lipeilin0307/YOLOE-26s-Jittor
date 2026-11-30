@@ -82,6 +82,27 @@ def softplus(x):
     return jt.where(x < -8.,e*(1.-e*(0.5-e/3.)),nn.softplus(x))
 
 
+class CpuPromptBCE(jt.Function):
+    """Sum FP32 BCE-with-logits terms; use the analytical sigmoid backward on CPU."""
+    def execute(self, logits, target):
+        self.logits, self.target = logits, target
+        return jt.code((1,), "float32", [logits.reshape(-1), target.reshape(-1)],
+                       cpu_header="#include <cmath>", cpu_src="""
+            double total = 0.;
+            for (int i = 0; i < in0_shape0; ++i) {
+                const float x = in0_p[i];
+                volatile float log_sigmoid = std::min(x, 0.f) - std::log1p(std::exp(-std::abs(x)));
+                volatile float weighted = (1.f - in1_p[i]) * x;
+                const float term = weighted - log_sigmoid;
+                total += term;
+            }
+            out0_p[0] = float(total);
+        """)
+
+    def grad(self, upstream):
+        return (self.logits.sigmoid() - self.target) * upstream, None
+
+
 def mask_loss(rec,batch,bi,ai,ti,gtbox,h,w):
     proto=rec["proto"]; zero=proto.sum()*0
     if not len(ai): return zero
@@ -112,11 +133,18 @@ def branch_loss(rec,batch,stage,one):
     reg=rec["boxes"].transpose(1,2); logits=rec["scores"]
     assignment = rec.get("assignment_scores", logits)
     bi,ai,ti,cls,weight,gtbox=match(decode(reg.detach().numpy(),h,w),assignment.detach().numpy(),batch,h,w,7 if one else 10,one)
-    den=max(float(weight.sum()),1.); cls_term=softplus(logits).sum()
+    den=max(float(weight.sum()),1.)
+    if stage == "TP" and not jt.flags.use_cuda and logits.dtype == "float32":
+        target = np.zeros(logits.shape, np.float32)
+        target[bi,cls,ai] = weight
+        cls_term = CpuPromptBCE()(logits, jt.array(target).stop_grad())
+    else:
+        cls_term = softplus(logits).sum()
+        if len(ai):
+            cls_term = cls_term - (logits[jt.array(bi),jt.array(cls),jt.array(ai)]*jt.array(weight)).sum()
     lbox=reg.sum()*0; l1=lbox
     if len(ai):
         idx=jt.array(ai); ib=jt.array(bi); wt=jt.array(weight)
-        cls_term=cls_term-(logits[ib,jt.array(cls),idx]*wt).sum()
         if stage!="VP":
             grid,stride=anchors(h,w); anchor=jt.array(grid[ai]); s=jt.array(stride[ai])
             target=jt.array(gtbox[ti])/s; dist=reg[ib,idx]

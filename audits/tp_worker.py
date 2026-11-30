@@ -89,10 +89,31 @@ class Scores:
         return output
 
 
+def torch26_optimizer(args, shapes):
+    import torch
+    from check_tp_epoch import torch_model
+    from ultralytics.engine.trainer import BaseTrainer
+
+    model = torch_model(args)
+    if args.weights:
+        with np.load(args.weights) as ckpt, torch.no_grad():
+            if set(ckpt) != set(shapes):
+                raise ValueError("26s checkpoint keys differ from the TP model")
+            state = model.state_dict()
+            for name in ckpt:
+                state[name].copy_(torch.from_numpy(ckpt[name]).reshape(state[name].shape))
+    BaseTrainer._model_train(SimpleNamespace(model=model, freeze_layer_names=["model.23.savpe."]))
+    for name, param in model.named_parameters():
+        param.requires_grad_(".savpe." not in name)
+    params = {k: v for k, v in model.named_parameters() if v.requires_grad}
+    opt = BaseTrainer.build_optimizer(SimpleNamespace(), model, name="MuSGD", lr=.00125,
+                                      momentum=.9, decay=.0007)
+    return model, params, opt
+
+
 def torch_run(args, shapes, train_hashes, scores):
     import torch
     import ultralytics
-    from ultralytics.engine.trainer import BaseTrainer
     from ultralytics.utils.loss import E2ELoss, v8DetectionLoss
     from ultralytics.utils.nms import non_max_suppression
 
@@ -100,21 +121,7 @@ def torch_run(args, shapes, train_hashes, scores):
     torch.set_num_threads(args.threads)
     is26 = args.model == "26s"
     if is26:
-        from check_tp_epoch import torch_model
-        model = torch_model(args)
-        if args.weights:
-            with np.load(args.weights) as ckpt, torch.no_grad():
-                if set(ckpt) != set(shapes):
-                    raise ValueError("26s checkpoint keys differ from the TP model")
-                state = model.state_dict()
-                for name in ckpt:
-                    state[name].copy_(torch.from_numpy(ckpt[name]).reshape(state[name].shape))
-        BaseTrainer._model_train(SimpleNamespace(model=model, freeze_layer_names=["model.23.savpe."]))
-        for name, param in model.named_parameters():
-            param.requires_grad_(".savpe." not in name)
-        params = {k: v for k, v in model.named_parameters() if v.requires_grad}
-        opt = BaseTrainer.build_optimizer(SimpleNamespace(), model, name="MuSGD", lr=.00125,
-                                          momentum=.9, decay=.0007)
+        model, params, opt = torch26_optimizer(args, shapes)
         criterion = E2ELoss(model)
     else:
         from yoloe11.export import check_asset, DETECT_SHA

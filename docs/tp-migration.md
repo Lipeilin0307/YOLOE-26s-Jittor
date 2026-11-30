@@ -10,7 +10,7 @@
 "$PT" -m audits.tp_migration --models 26s 11s --jittor-python "$JT" \
   --data data/smoke200 --weights26 weights/tp-coco20k.npz \
   --assets11 assets/yoloe11 --init11 runs/yoloe11/init \
-  --steps 3 --probe-max-det 1 --out runs/tp-audit/local.json
+  --steps 3 --probe-max-det 1 --optimizer-control --out runs/tp-audit/local.json
 ```
 
 已有冻结输入时可把 `--data data/smoke200` 换成 `--replay /path/to/training-replay`，目录内应有 `replay.json` 和原始 `train-*.npz`、`val-*.npz`。每次运行指定一个新的输出文件。默认两线程，`--models 11s` 或 `--models 26s` 可单独检查一个型号。
@@ -25,6 +25,53 @@
 每个张量按 `RMS(Jittor − PyTorch) ≤ 绝对容差 + 相对容差 × RMS(PyTorch)` 判定。输出使用 `(1e-4, 1e-3)`，损失使用 `(1e-5, 1e-3)`，梯度使用 `(1e-6, 1e-2)`，参数增量使用 `(1e-7, 1e-2)`。AP 和 AP50 的容差各为 0.10 点。这些是本工具的工程判据。报告保存每步各阶段整体相对 L2、超限张量和最严重的一项。最早差异指按上述观测顺序首次越过容差的位置。检验范围从缓存文本嵌入开始，包含可训练的提示投影。3 步的观测不能推出完整训练的精度或某个底层算子的因果责任。
 
 `--strict` 使基线超限也返回非零退出码。默认模式保留已发现的基线偏差供诊断。如果请求的故障对照未检测到配置差异、框数减少和 AP 或 AP50 超限，程序也会返回非零。完整张量仅保留在临时目录中，JSON 保留数值摘要和输入、权重、预测的 SHA-256。
+
+## 当前 CPU 验收
+
+在本地 x86 CPU 的干净检出上，从同一份 26s TP 权重出发，两个框架各用自己的梯度连续更新三步，再对原来的 200 张验证图推理。26s 的每步检测输出、损失和 394 组裁剪前梯度均通过原容差。框 AP50–95 为 PyTorch **40.414679**、Jittor **40.414675**。首次超限发生在第 1 步的参数更新，按容差倍数排序首位为 `model.23.cv3.2.2.weight`。11s 同次复验的三步全部通过，框 AP 为 **35.110180 / 35.110540**。两种模型均检出人为更改的 `max_det`。[双框架报告](../verification/tp-cpu-optimizer-controls.json)
+
+26s 的修复针对两个可独立检验的计算。
+
+- **分类损失。** CPU 文本提示分支以 FP32 计算每项 BCE，将结果用较宽的累加器求和，反向使用 sigmoid 减软标签。冻结官方 one-to-one 分支全部 logits 和软标签后，分类损失从修复前的 1.387165 变为 1.38558483，PyTorch 为 1.38558495。用两端各自的前向与样本分配，Jittor 为 1.38558960。[分类损失对照](../verification/tp26-cpu-loss-controls.json)
+- **梯度裁剪。** 此处参照 PyTorch 2.7.1 本机 CPU 的两级 FP32 范数归约。先对每个梯度按八路累加，再对各张量的范数求总范数。相同的首批梯度下，两个框架各自算出 298.55560302734375 和裁剪系数 0.03349459916353226。两个检测头的裁剪后梯度、动量及进入 Muon 的矩阵逐值一致，五轮正交化均通过原容差。两层实际参数增量的相对 L2 分别从 1.5765%、1.8202% 降至 **0.3497%、0.7446%**。[修复前](../verification/tp26-muon-head-inputs.json) · [修复后逐矩阵报告](../verification/tp26-muon-heads-repaired.json) · [参考 CPU 归约源码](https://github.com/pytorch/pytorch/blob/v2.7.1/aten/src/ATen/native/cpu/ReduceOpsKernel.cpp#L203-L235)
+
+`--optimizer-control` 在 26s 上保存两个框架每步的真实裁剪前梯度，将两份梯度序列分别交给两个优化器。每个组合独立从相同初值开始，跨步保留参数与动量，按原路径执行裁剪和更新。两端重放各自的梯度时，都逐值重现了原训练中的参数增量。下表每格为 **394 个参数张量中超出原更新容差的个数**。[交叉对照代码](../audits/tp_optimizer_replay.py) · [报告中的 optimizer_control](../verification/tp-cpu-optimizer-controls.json)
+
+| 比较条件 | 第 1 步 | 第 2 步 | 第 3 步 |
+| --- | ---: | ---: | ---: |
+| PyTorch 与 Jittor 各自前向、反向、更新 | 13 | 30 | 33 |
+| 两个优化器均用 PyTorch 梯度序列 | 0 | 0 | 0 |
+| 两个优化器均用 Jittor 梯度序列 | 0 | 0 | 0 |
+| 只用 PyTorch 优化器，分别输入两份梯度序列 | 13 | 30 | 32 |
+| PyTorch 独立训练两次，CPU 线程数分别为 2 和 1 | 4 | 25 | 33 |
+
+同一个官方优化器就能重现大部分自由训练的更新差异。官方线程数对照也在头一步出现更新超限，三步后 AP 为 40.414679 / 40.414536。固定梯度的结果支持这次 CPU 优化器迁移；独立训练的严格逐张量检查仍报告超限。`--strict` 保留这一失败状态。另行请求的优化器对照在自身重放无法逐值重现，或两端固定梯度更新超限时，也会返回非零退出码。
+
+### 从检测初始化完成一轮训练
+
+这项实验从两端相同的 `init/det.npz` 开始，用冻结清单里的全部 200 张训练图完成 50 次更新，保存 EMA，在新进程中重载，用另外 200 张图验证。上面的三步实验则从已经在 COCO 20k 上训练过的 TP 权重开始。下面的 AP 均按 0–100 计。[单轮配置、平均损失与权重摘要](../verification/tp26-cpu-epoch200.json)
+
+| 指标 | PyTorch | Jittor | Jittor − PyTorch | 对照三步工具的 0.10 点容差 |
+| --- | ---: | ---: | ---: | --- |
+| 框 AP50–95 | 0.688149 | 0.603522 | −0.084626 | 通过 |
+| 框 AP50 | 0.912585 | 0.811400 | −0.101185 | 超出 0.001185 点 |
+
+再将两份 EMA 各送进两个框架推理。固定 PyTorch 权重时，两个框架的 AP50–95 相同；固定 Jittor 权重时，相差 0.00000042 点。两行的 AP50 均在换框架后保持一致。这把此次单轮 AP 的差异定位到训练所得权重。[四组重载结果及权重 SHA-256](../verification/tp26-cpu-epoch200-reload.json)
+
+```bash
+for engine in pytorch jittor; do
+  py="$PT"
+  if [ "$engine" = jittor ]; then py="$JT"; fi
+  for action in train validate; do
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$py" check_tp_epoch.py "$engine" "$action" \
+      --init init --replay runs/tp-replay --out runs/tp-epoch
+  done
+done
+"$PT" check_tp_epoch.py pair compare --out runs/tp-epoch --report runs/tp-epoch/pair.json
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$PT" -m audits.tp_epoch_reload \
+  --epoch-dir runs/tp-epoch --init init --replay runs/tp-replay --jittor-python "$JT" \
+  --report runs/tp-epoch/reload.json
+```
 
 ## 本地验收（CPU 范数修复前，提交 `4d9b979`）
 
@@ -84,3 +131,20 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$PT" -m audits.muon_trace --init init 
 固定正交化输入后，修复版所有观测点都在容差内。使用各自真实梯度训练时，该层实际参数增量的相对 L2 从 28.0675% 降至 3.5629%，RMS 从 5.0162e-7 降至 6.3676e-8，低于该张量的混合容差 1.1787e-7。全模型首步仍有 19/394 个更新超限，首个告警仍为分类损失。对整网统一正交化输入后，超限更新从 1/394 降至 0/394。[修复版固定梯度对照](../verification/tp26-muon-repaired-step.json)
 
 在相同权重和冻结输入上，用各自的真实梯度训练首批后，在原 200 张图上测得 PyTorch / Jittor 框 AP50–95 为 41.358568 / 41.358824。按原协议连续更新三批后为 40.414679 / 40.414660，修复前为 40.414679 / 40.414606。自由训练的第 3 步整网更新相对误差从 1.505% 增至 1.930%；单层受控结果不能推出整个训练轨迹更一致。[首步后 200 张验证](../verification/tp26-muon-one-step-200.json) · [三步后 200 张验证](../verification/tp26-muon-repaired-cpu.json)
+
+### 固定梯度后两个检测头的首步偏差
+
+使用同一份 TP 权重、首批 4 张图和逐张量核对过的 394 组 PyTorch 裁剪前梯度。两个优化器都从零动量开始。脚本追踪实际的裁剪、动量、Nesterov 输入及官方批处理中的对应矩阵，核对中间矩阵重放结果和实际 Muon 输出，并检查插桩前后的真实 Jittor 参数增量逐值相同。[首步对照数据](../verification/tp26-muon-head-inputs.json)
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 "$PT" -m audits.muon_head_inputs --init init --weights weights/tp-coco20k.npz --replay runs/tp-replay --jittor-python "$JT" --report runs/tp-audit/head-inputs.json
+```
+
+最早的数值差异出现在全局梯度范数，PyTorch 为 298.555603，Jittor 为 298.556549。相应裁剪系数分别为 0.0334945992 和 0.0334944911。裁剪后的梯度、动量及送入 Muon 的矩阵都通过原容差。两个矩阵各有 65,536 个元素，转为 BF16 后分别有 28 和 37 个元素不同，归一化分母仍逐值相同。两层都在第 5 轮 Newton–Schulz 迭代输出首次越过容差。
+
+| 权重 | 各自裁剪时的实际参数增量相对误差 | 只共享裁剪系数后的误差 |
+| --- | ---: | ---: |
+| `model.23.cv3.2.2.weight` | 1.5765% | 0.3497% |
+| `model.23.one2one_cv3.1.2.weight` | 1.8202% | 0.7446% |
+
+只替换裁剪系数，两层的裁剪后梯度、动量和 Muon 输入都变成逐值相同，所有观测点通过工程容差。该对照检验的是这批 CPU 数据和首步更新，共享系数仅用于诊断。

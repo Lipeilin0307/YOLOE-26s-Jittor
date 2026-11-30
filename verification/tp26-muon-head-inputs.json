@@ -1,0 +1,1498 @@
+{
+  "reference": {
+    "state_sha256": "92fe7f3c448bc324700d73a6446e268064ab2ae1fa8ea10814e854eac3191e0a",
+    "trainable": 394,
+    "torch": "2.7.1+cu128",
+    "ultralytics": "8.4.216",
+    "batch_sha256": "9e62e20a129f13c5f0041d6adfecd087221b197b49148074604b95d4b4aa8f76"
+  },
+  "checkpoint_sha256": "20b0cd4feec3c9aadc4fa346095be951ff5e843e513d8fbb8dca0e17a5242cad",
+  "absolute_relative_rms_limits": [
+    1e-07,
+    0.01
+  ],
+  "heads": [
+    "model.23.cv3.2.2.weight",
+    "model.23.one2one_cv3.1.2.weight"
+  ],
+  "controls": {
+    "fixed_gradient": {
+      "clip": {
+        "norm": {
+          "pytorch": 298.55560302734375,
+          "jittor": 298.5565490722656,
+          "different": 1,
+          "elements": 1,
+          "relative_l2": 3.168739465218996e-06,
+          "max_abs": 0.000946044921875,
+          "rms": 0.000946044921875,
+          "tolerance": 2.9855561302734372,
+          "passed": true
+        },
+        "coefficient": {
+          "pytorch": 0.03349459916353226,
+          "jittor": 0.0334944911301136,
+          "different": 1,
+          "elements": 1,
+          "relative_l2": 3.225398164281318e-06,
+          "max_abs": 1.0803341865539551e-07,
+          "rms": 1.0803341865539551e-07,
+          "tolerance": 0.0003350459916353226,
+          "passed": true
+        }
+      },
+      "layers": {
+        "model.23.cv3.2.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.190279963221475e-05,
+              "passed": true
+            },
+            "clipped": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2248409319490847e-06,
+              "max_abs": 5.005858838558197e-09,
+              "rms": 3.4351715904822725e-10,
+              "tolerance": 1.165222025821306e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2244731082476107e-06,
+              "max_abs": 4.94765117764473e-10,
+              "rms": 3.434779835793893e-11,
+              "tolerance": 2.0652220441871128e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2258718812077135e-06,
+              "max_abs": 9.604264050722122e-10,
+              "rms": 6.528912607896549e-11,
+              "tolerance": 3.023921856887953e-07,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 28,
+              "elements": 65536,
+              "relative_l2": 0.00011824227449700089,
+              "max_abs": 4.76837158203125e-07,
+              "rms": 2.3931265019180123e-09,
+              "tolerance": 3.02391785179903e-07,
+              "passed": true
+            },
+            "direction": {
+              "different": 53380,
+              "elements": 65536,
+              "relative_l2": 0.015892268379444224,
+              "max_abs": 0.0362548828125,
+              "rms": 0.00044966781538770365,
+              "tolerance": 0.0002830475343930916,
+              "passed": false
+            },
+            "update": {
+              "different": 53382,
+              "elements": 65536,
+              "relative_l2": 0.0157648712009859,
+              "max_abs": 2.719089388847351e-05,
+              "rms": 3.372504152794595e-07,
+              "tolerance": 3.1392525887453405e-07,
+              "passed": false
+            }
+          },
+          "first_unequal_tensor": "clipped",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 5.19798828125e-05,
+              "passed": true
+            },
+            "normalized": {
+              "different": 26,
+              "elements": 65536,
+              "relative_l2": 0.00015397914212317095,
+              "max_abs": 0.0001220703125,
+              "rms": 6.006070328721377e-07,
+              "tolerance": 3.910573964697767e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 64,
+              "elements": 16384,
+              "relative_l2": 0.00012751543656002262,
+              "max_abs": 6.103515625e-05,
+              "rms": 6.972187391757146e-07,
+              "tolerance": 5.477720285359552e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 90,
+              "elements": 16384,
+              "relative_l2": 0.00025263932076479735,
+              "max_abs": 0.0003662109375,
+              "rms": 5.039146439783001e-06,
+              "tolerance": 0.00019956010084765685,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 474,
+              "elements": 65536,
+              "relative_l2": 0.0003967492904244314,
+              "max_abs": 0.00042724609375,
+              "rms": 2.7178321296902497e-06,
+              "tolerance": 6.860250763606378e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 283,
+              "elements": 16384,
+              "relative_l2": 0.0004187956329266045,
+              "max_abs": 0.0001220703125,
+              "rms": 5.839122293362266e-06,
+              "tolerance": 0.0001395265325203521,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 780,
+              "elements": 16384,
+              "relative_l2": 0.0009728589202358123,
+              "max_abs": 0.000732421875,
+              "rms": 3.1060596270532905e-05,
+              "tolerance": 0.00031937133137664085,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 5780,
+              "elements": 65536,
+              "relative_l2": 0.001242450859279092,
+              "max_abs": 0.001434326171875,
+              "rms": 1.1999971420396535e-05,
+              "tolerance": 9.66830666925474e-05,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 2389,
+              "elements": 16384,
+              "relative_l2": 0.0010311240837048844,
+              "max_abs": 0.000244140625,
+              "rms": 1.679227057295395e-05,
+              "tolerance": 0.00016295402347134028,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 3179,
+              "elements": 16384,
+              "relative_l2": 0.0018923289733662155,
+              "max_abs": 0.001953125,
+              "rms": 8.704300700612303e-05,
+              "tolerance": 0.00046007819740234945,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 17409,
+              "elements": 65536,
+              "relative_l2": 0.0027250962311733467,
+              "max_abs": 0.00458526611328125,
+              "rms": 4.58701023778738e-05,
+              "tolerance": 0.00016842470667695824,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 5521,
+              "elements": 16384,
+              "relative_l2": 0.002015420179569159,
+              "max_abs": 0.0009765625,
+              "rms": 6.58879234499594e-05,
+              "tolerance": 0.000327019042083048,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 7488,
+              "elements": 16384,
+              "relative_l2": 0.003290468446284871,
+              "max_abs": 0.00390625,
+              "rms": 0.0002760491692626424,
+              "tolerance": 0.0008390357739452505,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 39369,
+              "elements": 65536,
+              "relative_l2": 0.0070299379239194834,
+              "max_abs": 0.0132598876953125,
+              "rms": 0.00015263281580595462,
+              "tolerance": 0.00021721829813833616,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 10604,
+              "elements": 16384,
+              "relative_l2": 0.0044493811712462,
+              "max_abs": 0.001953125,
+              "rms": 0.00018175226027182344,
+              "tolerance": 0.0004085888510932355,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 11675,
+              "elements": 16384,
+              "relative_l2": 0.005357185827922316,
+              "max_abs": 0.0078125,
+              "rms": 0.0005901705321243573,
+              "tolerance": 0.0011017428234546493,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 53380,
+              "elements": 65536,
+              "relative_l2": 0.015892268379444224,
+              "max_abs": 0.0362548828125,
+              "rms": 0.00044966781538770365,
+              "tolerance": 0.0002830475343930916,
+              "passed": false
+            }
+          },
+          "first_over_in_kernel": "5.iterate",
+          "first_over_observed": "5.iterate"
+        },
+        "model.23.one2one_cv3.1.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00019656424982689513,
+              "passed": true
+            },
+            "clipped": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2261787200630087e-06,
+              "max_abs": 2.468004822731018e-08,
+              "rms": 2.122984099768576e-09,
+              "tolerance": 6.6804912994005285e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2271052164366644e-06,
+              "max_abs": 2.5029294192790985e-09,
+              "rms": 2.123593816882336e-10,
+              "tolerance": 7.580491413996058e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2258917691152244e-06,
+              "max_abs": 4.6566128730773926e-09,
+              "rms": 4.033311028690107e-10,
+              "tolerance": 1.350293350603122e-06,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 37,
+              "elements": 65536,
+              "relative_l2": 0.0001664819498343943,
+              "max_abs": 3.814697265625e-06,
+              "rms": 2.0815140194663735e-08,
+              "tolerance": 1.3502941138885818e-06,
+              "passed": true
+            },
+            "direction": {
+              "different": 56019,
+              "elements": 65536,
+              "relative_l2": 0.019566276602583733,
+              "max_abs": 0.05645751953125,
+              "rms": 0.0005713687109650281,
+              "tolerance": 0.0002921170876504826,
+              "passed": false
+            },
+            "update": {
+              "different": 56066,
+              "elements": 65536,
+              "relative_l2": 0.018202351706102245,
+              "max_abs": 4.2341649532318115e-05,
+              "rms": 4.285227144599443e-07,
+              "tolerance": 3.354216209965245e-07,
+              "passed": false
+            }
+          },
+          "first_unequal_tensor": "clipped",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00031992421875,
+              "passed": true
+            },
+            "normalized": {
+              "different": 37,
+              "elements": 65536,
+              "relative_l2": 0.00017036580230544163,
+              "max_abs": 0.0001220703125,
+              "rms": 6.660844862292395e-07,
+              "tolerance": 3.919731162096985e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 92,
+              "elements": 16384,
+              "relative_l2": 0.0003620344901458731,
+              "max_abs": 0.0001220703125,
+              "rms": 2.3390405192197365e-06,
+              "tolerance": 6.470822332914404e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 160,
+              "elements": 16384,
+              "relative_l2": 0.0006550042549100904,
+              "max_abs": 0.00048828125,
+              "rms": 1.3388477138481358e-05,
+              "tolerance": 0.00020450290331120274,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 1344,
+              "elements": 65536,
+              "relative_l2": 0.0006393714086963375,
+              "max_abs": 0.00048828125,
+              "rms": 3.8223750589921195e-06,
+              "tolerance": 5.9883327921807576e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 880,
+              "elements": 16384,
+              "relative_l2": 0.0006422909204578093,
+              "max_abs": 0.0001220703125,
+              "rms": 6.5053555239689025e-06,
+              "tolerance": 0.00010138362890965428,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 1370,
+              "elements": 16384,
+              "relative_l2": 0.001209312688632988,
+              "max_abs": 0.000732421875,
+              "rms": 3.5646036122945676e-05,
+              "tolerance": 0.0002948627727551598,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 7919,
+              "elements": 65536,
+              "relative_l2": 0.0016240118677726591,
+              "max_abs": 0.001708984375,
+              "rms": 1.636732114503407e-05,
+              "tolerance": 0.00010088326070044019,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 3653,
+              "elements": 16384,
+              "relative_l2": 0.002231009276961415,
+              "max_abs": 0.00390625,
+              "rms": 3.7039532907664525e-05,
+              "tolerance": 0.0001661214203954882,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 4509,
+              "elements": 16384,
+              "relative_l2": 0.002739095168874545,
+              "max_abs": 0.0078125,
+              "rms": 0.00013176324466704294,
+              "tolerance": 0.0004811466104439247,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 23717,
+              "elements": 65536,
+              "relative_l2": 0.0036410183315217118,
+              "max_abs": 0.0056610107421875,
+              "rms": 6.541012733011493e-05,
+              "tolerance": 0.00017974789345836031,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 7239,
+              "elements": 16384,
+              "relative_l2": 0.0033187691404692955,
+              "max_abs": 0.0078125,
+              "rms": 0.00011632135633270675,
+              "tolerance": 0.00035059547410296266,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 8994,
+              "elements": 16384,
+              "relative_l2": 0.004333363453135938,
+              "max_abs": 0.015625,
+              "rms": 0.0003833183238602928,
+              "tolerance": 0.0008846745989362967,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 44837,
+              "elements": 65536,
+              "relative_l2": 0.008361486474768408,
+              "max_abs": 0.01837158203125,
+              "rms": 0.00019739814844511335,
+              "tolerance": 0.00023618021018844115,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 11829,
+              "elements": 16384,
+              "relative_l2": 0.005840880525878782,
+              "max_abs": 0.0078125,
+              "rms": 0.000265688408660305,
+              "tolerance": 0.00045497732112159786,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 12499,
+              "elements": 16384,
+              "relative_l2": 0.006129491935360095,
+              "max_abs": 0.015625,
+              "rms": 0.000734062142300786,
+              "tolerance": 0.001197690518173447,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 56019,
+              "elements": 65536,
+              "relative_l2": 0.019566276602583733,
+              "max_abs": 0.05645751953125,
+              "rms": 0.0005713687109650281,
+              "tolerance": 0.0002921170876504826,
+              "passed": false
+            }
+          },
+          "first_over_in_kernel": "5.iterate",
+          "first_over_observed": "5.iterate"
+        }
+      }
+    },
+    "shared_coefficient": {
+      "clip": {
+        "norm": {
+          "pytorch": 298.55560302734375,
+          "jittor": 298.5565490722656,
+          "different": 1,
+          "elements": 1,
+          "relative_l2": 3.168739465218996e-06,
+          "max_abs": 0.000946044921875,
+          "rms": 0.000946044921875,
+          "tolerance": 2.9855561302734372,
+          "passed": true
+        },
+        "coefficient": {
+          "pytorch": 0.03349459916353226,
+          "jittor": 0.03349459916353226,
+          "different": 0,
+          "elements": 1,
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "rms": 0.0,
+          "tolerance": 0.0003350459916353226,
+          "passed": true
+        }
+      },
+      "layers": {
+        "model.23.cv3.2.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.190279963221475e-05,
+              "passed": true
+            },
+            "clipped": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 1.165222025821306e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 2.0652220441871128e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.023921856887953e-07,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.02391785179903e-07,
+              "passed": true
+            },
+            "direction": {
+              "different": 32109,
+              "elements": 65536,
+              "relative_l2": 0.0035254715343075557,
+              "max_abs": 0.001953125,
+              "rms": 9.975234782053525e-05,
+              "tolerance": 0.0002830475343930916,
+              "passed": true
+            },
+            "update": {
+              "different": 31961,
+              "elements": 65536,
+              "relative_l2": 0.0034971868533247327,
+              "max_abs": 1.4677643775939941e-06,
+              "rms": 7.481366029301106e-08,
+              "tolerance": 3.1392525887453405e-07,
+              "passed": true
+            }
+          },
+          "first_unequal_tensor": "direction",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 5.19798828125e-05,
+              "passed": true
+            },
+            "normalized": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.910573964697767e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 5.477720285359552e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00019956010084765685,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 3,
+              "elements": 65536,
+              "relative_l2": 5.438186104026188e-07,
+              "max_abs": 9.5367431640625e-07,
+              "rms": 3.725293851173899e-09,
+              "tolerance": 6.860250763606378e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.0001395265325203521,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 2,
+              "elements": 16384,
+              "relative_l2": 8.250593689614326e-08,
+              "max_abs": 2.384185791015625e-07,
+              "rms": 2.634178031930877e-09,
+              "tolerance": 0.00031937133137664085,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 7,
+              "elements": 65536,
+              "relative_l2": 3.2041190568289065e-06,
+              "max_abs": 7.62939453125e-06,
+              "rms": 3.094636445565683e-08,
+              "tolerance": 9.66830666925474e-05,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 6,
+              "elements": 16384,
+              "relative_l2": 4.268263033647317e-05,
+              "max_abs": 6.103515625e-05,
+              "rms": 6.951038082634542e-07,
+              "tolerance": 0.00016295402347134028,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 24,
+              "elements": 16384,
+              "relative_l2": 7.0511842126945e-05,
+              "max_abs": 0.000244140625,
+              "rms": 3.2433910037071207e-06,
+              "tolerance": 0.00046007819740234945,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 205,
+              "elements": 65536,
+              "relative_l2": 0.00010031859896459549,
+              "max_abs": 0.000244140625,
+              "rms": 1.6886098744958942e-06,
+              "tolerance": 0.00016842470667695824,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 169,
+              "elements": 16384,
+              "relative_l2": 0.0003158103350432391,
+              "max_abs": 0.00048828125,
+              "rms": 1.0324441221226216e-05,
+              "tolerance": 0.000327019042083048,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 609,
+              "elements": 16384,
+              "relative_l2": 0.000685743389518113,
+              "max_abs": 0.001953125,
+              "rms": 5.752946612132175e-05,
+              "tolerance": 0.0008390357739452505,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 8102,
+              "elements": 65536,
+              "relative_l2": 0.001130639338390364,
+              "max_abs": 0.0009765625,
+              "rms": 2.4548248895957016e-05,
+              "tolerance": 0.00021721829813833616,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 4286,
+              "elements": 16384,
+              "relative_l2": 0.0016172365552906474,
+              "max_abs": 0.001953125,
+              "rms": 6.606231024166583e-05,
+              "tolerance": 0.0004085888510932355,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 6180,
+              "elements": 16384,
+              "relative_l2": 0.0025140293890232425,
+              "max_abs": 0.0078125,
+              "rms": 0.00027695624343715316,
+              "tolerance": 0.0011017428234546493,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 32109,
+              "elements": 65536,
+              "relative_l2": 0.0035254715343075557,
+              "max_abs": 0.001953125,
+              "rms": 9.975234782053525e-05,
+              "tolerance": 0.0002830475343930916,
+              "passed": true
+            }
+          },
+          "first_over_in_kernel": null,
+          "first_over_observed": null
+        },
+        "model.23.one2one_cv3.1.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00019656424982689513,
+              "passed": true
+            },
+            "clipped": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 6.6804912994005285e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 7.580491413996058e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 1.350293350603122e-06,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 1.3502941138885818e-06,
+              "passed": true
+            },
+            "direction": {
+              "different": 48711,
+              "elements": 65536,
+              "relative_l2": 0.008004201988230748,
+              "max_abs": 0.012451171875,
+              "rms": 0.00023373637535693454,
+              "tolerance": 0.0002921170876504826,
+              "passed": true
+            },
+            "update": {
+              "different": 48625,
+              "elements": 65536,
+              "relative_l2": 0.007446144925179291,
+              "max_abs": 9.335577487945557e-06,
+              "rms": 1.752983508460753e-07,
+              "tolerance": 3.354216209965245e-07,
+              "passed": true
+            }
+          },
+          "first_unequal_tensor": "direction",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00031992421875,
+              "passed": true
+            },
+            "normalized": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.919731162096985e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 2,
+              "elements": 16384,
+              "relative_l2": 5.218759636361283e-05,
+              "max_abs": 3.0517578125e-05,
+              "rms": 3.371747880871523e-07,
+              "tolerance": 6.470822332914404e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 8,
+              "elements": 16384,
+              "relative_l2": 6.813848486255285e-05,
+              "max_abs": 0.0001220703125,
+              "rms": 1.392770413313224e-06,
+              "tolerance": 0.00020450290331120274,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 51,
+              "elements": 65536,
+              "relative_l2": 0.0001041851727959074,
+              "max_abs": 0.0001220703125,
+              "rms": 6.228536349847918e-07,
+              "tolerance": 5.9883327921807576e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 34,
+              "elements": 16384,
+              "relative_l2": 0.00017159482830419242,
+              "max_abs": 0.0001220703125,
+              "rms": 1.7379746912777666e-06,
+              "tolerance": 0.00010138362890965428,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 114,
+              "elements": 16384,
+              "relative_l2": 0.0003772487334206323,
+              "max_abs": 0.000732421875,
+              "rms": 1.1119888268143767e-05,
+              "tolerance": 0.0002948627727551598,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 1117,
+              "elements": 65536,
+              "relative_l2": 0.000412974619838071,
+              "max_abs": 0.00048828125,
+              "rms": 4.162092877380548e-06,
+              "tolerance": 0.00010088326070044019,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 822,
+              "elements": 16384,
+              "relative_l2": 0.00047481465849611104,
+              "max_abs": 0.000244140625,
+              "rms": 7.882940402812301e-06,
+              "tolerance": 0.0001661214203954882,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 1309,
+              "elements": 16384,
+              "relative_l2": 0.0009281948478240074,
+              "max_abs": 0.00146484375,
+              "rms": 4.4650498537725324e-05,
+              "tolerance": 0.0004811466104439247,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 8445,
+              "elements": 65536,
+              "relative_l2": 0.001209789829022349,
+              "max_abs": 0.00140380859375,
+              "rms": 2.1733619431121488e-05,
+              "tolerance": 0.00017974789345836031,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 3832,
+              "elements": 16384,
+              "relative_l2": 0.0016306335321885938,
+              "max_abs": 0.00390625,
+              "rms": 5.7152967295262976e-05,
+              "tolerance": 0.00035059547410296266,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 5783,
+              "elements": 16384,
+              "relative_l2": 0.0026304345101110407,
+              "max_abs": 0.0078125,
+              "rms": 0.00023268155518096678,
+              "tolerance": 0.0008846745989362967,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 31734,
+              "elements": 65536,
+              "relative_l2": 0.0035968340225866558,
+              "max_abs": 0.0042724609375,
+              "rms": 8.491413320651939e-05,
+              "tolerance": 0.00023618021018844115,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 9746,
+              "elements": 16384,
+              "relative_l2": 0.004109904442758286,
+              "max_abs": 0.0078125,
+              "rms": 0.00018695023229876425,
+              "tolerance": 0.00045497732112159786,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 10982,
+              "elements": 16384,
+              "relative_l2": 0.004572214122733712,
+              "max_abs": 0.015625,
+              "rms": 0.0005475640280444618,
+              "tolerance": 0.001197690518173447,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 48711,
+              "elements": 65536,
+              "relative_l2": 0.008004201988230748,
+              "max_abs": 0.012451171875,
+              "rms": 0.00023373637535693454,
+              "tolerance": 0.0002921170876504826,
+              "passed": true
+            }
+          },
+          "first_over_in_kernel": null,
+          "first_over_observed": null
+        }
+      }
+    },
+    "shared_matrix": {
+      "clip": {
+        "norm": {
+          "pytorch": 298.55560302734375,
+          "jittor": 298.5565490722656,
+          "different": 1,
+          "elements": 1,
+          "relative_l2": 3.168739465218996e-06,
+          "max_abs": 0.000946044921875,
+          "rms": 0.000946044921875,
+          "tolerance": 2.9855561302734372,
+          "passed": true
+        },
+        "coefficient": {
+          "pytorch": 0.03349459916353226,
+          "jittor": 0.0334944911301136,
+          "different": 1,
+          "elements": 1,
+          "relative_l2": 3.225398164281318e-06,
+          "max_abs": 1.0803341865539551e-07,
+          "rms": 1.0803341865539551e-07,
+          "tolerance": 0.0003350459916353226,
+          "passed": true
+        }
+      },
+      "layers": {
+        "model.23.cv3.2.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.190279963221475e-05,
+              "passed": true
+            },
+            "clipped": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2248409319490847e-06,
+              "max_abs": 5.005858838558197e-09,
+              "rms": 3.4351715904822725e-10,
+              "tolerance": 1.165222025821306e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2244731082476107e-06,
+              "max_abs": 4.94765117764473e-10,
+              "rms": 3.434779835793893e-11,
+              "tolerance": 2.0652220441871128e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.023921856887953e-07,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.02391785179903e-07,
+              "passed": true
+            },
+            "direction": {
+              "different": 32109,
+              "elements": 65536,
+              "relative_l2": 0.0035254715343075557,
+              "max_abs": 0.001953125,
+              "rms": 9.975234782053525e-05,
+              "tolerance": 0.0002830475343930916,
+              "passed": true
+            },
+            "update": {
+              "different": 32046,
+              "elements": 65536,
+              "relative_l2": 0.0034972180360224505,
+              "max_abs": 1.4677643775939941e-06,
+              "rms": 7.481432736967922e-08,
+              "tolerance": 3.1392525887453405e-07,
+              "passed": true
+            }
+          },
+          "first_unequal_tensor": "clipped",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 5.19798828125e-05,
+              "passed": true
+            },
+            "normalized": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.910573964697767e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 5.477720285359552e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00019956010084765685,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 3,
+              "elements": 65536,
+              "relative_l2": 5.438186104026188e-07,
+              "max_abs": 9.5367431640625e-07,
+              "rms": 3.725293851173899e-09,
+              "tolerance": 6.860250763606378e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 0,
+              "elements": 16384,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.0001395265325203521,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 2,
+              "elements": 16384,
+              "relative_l2": 8.250593689614326e-08,
+              "max_abs": 2.384185791015625e-07,
+              "rms": 2.634178031930877e-09,
+              "tolerance": 0.00031937133137664085,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 7,
+              "elements": 65536,
+              "relative_l2": 3.2041190568289065e-06,
+              "max_abs": 7.62939453125e-06,
+              "rms": 3.094636445565683e-08,
+              "tolerance": 9.66830666925474e-05,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 6,
+              "elements": 16384,
+              "relative_l2": 4.268263033647317e-05,
+              "max_abs": 6.103515625e-05,
+              "rms": 6.951038082634542e-07,
+              "tolerance": 0.00016295402347134028,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 24,
+              "elements": 16384,
+              "relative_l2": 7.0511842126945e-05,
+              "max_abs": 0.000244140625,
+              "rms": 3.2433910037071207e-06,
+              "tolerance": 0.00046007819740234945,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 205,
+              "elements": 65536,
+              "relative_l2": 0.00010031859896459549,
+              "max_abs": 0.000244140625,
+              "rms": 1.6886098744958942e-06,
+              "tolerance": 0.00016842470667695824,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 169,
+              "elements": 16384,
+              "relative_l2": 0.0003158103350432391,
+              "max_abs": 0.00048828125,
+              "rms": 1.0324441221226216e-05,
+              "tolerance": 0.000327019042083048,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 609,
+              "elements": 16384,
+              "relative_l2": 0.000685743389518113,
+              "max_abs": 0.001953125,
+              "rms": 5.752946612132175e-05,
+              "tolerance": 0.0008390357739452505,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 8102,
+              "elements": 65536,
+              "relative_l2": 0.001130639338390364,
+              "max_abs": 0.0009765625,
+              "rms": 2.4548248895957016e-05,
+              "tolerance": 0.00021721829813833616,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 4286,
+              "elements": 16384,
+              "relative_l2": 0.0016172365552906474,
+              "max_abs": 0.001953125,
+              "rms": 6.606231024166583e-05,
+              "tolerance": 0.0004085888510932355,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 6180,
+              "elements": 16384,
+              "relative_l2": 0.0025140293890232425,
+              "max_abs": 0.0078125,
+              "rms": 0.00027695624343715316,
+              "tolerance": 0.0011017428234546493,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 32109,
+              "elements": 65536,
+              "relative_l2": 0.0035254715343075557,
+              "max_abs": 0.001953125,
+              "rms": 9.975234782053525e-05,
+              "tolerance": 0.0002830475343930916,
+              "passed": true
+            }
+          },
+          "first_over_in_kernel": null,
+          "first_over_observed": null
+        },
+        "model.23.one2one_cv3.1.2.weight": {
+          "shape": [
+            512,
+            128,
+            1,
+            1
+          ],
+          "stages": {
+            "raw": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00019656424982689513,
+              "passed": true
+            },
+            "clipped": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2261787200630087e-06,
+              "max_abs": 2.468004822731018e-08,
+              "rms": 2.122984099768576e-09,
+              "tolerance": 6.6804912994005285e-06,
+              "passed": true
+            },
+            "momentum": {
+              "different": 65536,
+              "elements": 65536,
+              "relative_l2": 3.2271052164366644e-06,
+              "max_abs": 2.5029294192790985e-09,
+              "rms": 2.123593816882336e-10,
+              "tolerance": 7.580491413996058e-07,
+              "passed": true
+            },
+            "nesterov": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 1.350293350603122e-06,
+              "passed": true
+            },
+            "bf16_input": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 1.3502941138885818e-06,
+              "passed": true
+            },
+            "direction": {
+              "different": 48711,
+              "elements": 65536,
+              "relative_l2": 0.008004201988230748,
+              "max_abs": 0.012451171875,
+              "rms": 0.00023373637535693454,
+              "tolerance": 0.0002921170876504826,
+              "passed": true
+            },
+            "update": {
+              "different": 48795,
+              "elements": 65536,
+              "relative_l2": 0.007446157500101775,
+              "max_abs": 9.335577487945557e-06,
+              "rms": 1.7529864688693881e-07,
+              "tolerance": 3.354216209965245e-07,
+              "passed": true
+            }
+          },
+          "first_unequal_tensor": "clipped",
+          "first_over_before_kernel": null,
+          "kernel_stages": {
+            "ns_norm": {
+              "different": 0,
+              "elements": 1,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 0.00031992421875,
+              "passed": true
+            },
+            "normalized": {
+              "different": 0,
+              "elements": 65536,
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "rms": 0.0,
+              "tolerance": 3.919731162096985e-05,
+              "passed": true
+            },
+            "1.gram": {
+              "different": 2,
+              "elements": 16384,
+              "relative_l2": 5.218759636361283e-05,
+              "max_abs": 3.0517578125e-05,
+              "rms": 3.371747880871523e-07,
+              "tolerance": 6.470822332914404e-05,
+              "passed": true
+            },
+            "1.polynomial": {
+              "different": 8,
+              "elements": 16384,
+              "relative_l2": 6.813848486255285e-05,
+              "max_abs": 0.0001220703125,
+              "rms": 1.392770413313224e-06,
+              "tolerance": 0.00020450290331120274,
+              "passed": true
+            },
+            "1.iterate": {
+              "different": 51,
+              "elements": 65536,
+              "relative_l2": 0.0001041851727959074,
+              "max_abs": 0.0001220703125,
+              "rms": 6.228536349847918e-07,
+              "tolerance": 5.9883327921807576e-05,
+              "passed": true
+            },
+            "2.gram": {
+              "different": 34,
+              "elements": 16384,
+              "relative_l2": 0.00017159482830419242,
+              "max_abs": 0.0001220703125,
+              "rms": 1.7379746912777666e-06,
+              "tolerance": 0.00010138362890965428,
+              "passed": true
+            },
+            "2.polynomial": {
+              "different": 114,
+              "elements": 16384,
+              "relative_l2": 0.0003772487334206323,
+              "max_abs": 0.000732421875,
+              "rms": 1.1119888268143767e-05,
+              "tolerance": 0.0002948627727551598,
+              "passed": true
+            },
+            "2.iterate": {
+              "different": 1117,
+              "elements": 65536,
+              "relative_l2": 0.000412974619838071,
+              "max_abs": 0.00048828125,
+              "rms": 4.162092877380548e-06,
+              "tolerance": 0.00010088326070044019,
+              "passed": true
+            },
+            "3.gram": {
+              "different": 822,
+              "elements": 16384,
+              "relative_l2": 0.00047481465849611104,
+              "max_abs": 0.000244140625,
+              "rms": 7.882940402812301e-06,
+              "tolerance": 0.0001661214203954882,
+              "passed": true
+            },
+            "3.polynomial": {
+              "different": 1309,
+              "elements": 16384,
+              "relative_l2": 0.0009281948478240074,
+              "max_abs": 0.00146484375,
+              "rms": 4.4650498537725324e-05,
+              "tolerance": 0.0004811466104439247,
+              "passed": true
+            },
+            "3.iterate": {
+              "different": 8445,
+              "elements": 65536,
+              "relative_l2": 0.001209789829022349,
+              "max_abs": 0.00140380859375,
+              "rms": 2.1733619431121488e-05,
+              "tolerance": 0.00017974789345836031,
+              "passed": true
+            },
+            "4.gram": {
+              "different": 3832,
+              "elements": 16384,
+              "relative_l2": 0.0016306335321885938,
+              "max_abs": 0.00390625,
+              "rms": 5.7152967295262976e-05,
+              "tolerance": 0.00035059547410296266,
+              "passed": true
+            },
+            "4.polynomial": {
+              "different": 5783,
+              "elements": 16384,
+              "relative_l2": 0.0026304345101110407,
+              "max_abs": 0.0078125,
+              "rms": 0.00023268155518096678,
+              "tolerance": 0.0008846745989362967,
+              "passed": true
+            },
+            "4.iterate": {
+              "different": 31734,
+              "elements": 65536,
+              "relative_l2": 0.0035968340225866558,
+              "max_abs": 0.0042724609375,
+              "rms": 8.491413320651939e-05,
+              "tolerance": 0.00023618021018844115,
+              "passed": true
+            },
+            "5.gram": {
+              "different": 9746,
+              "elements": 16384,
+              "relative_l2": 0.004109904442758286,
+              "max_abs": 0.0078125,
+              "rms": 0.00018695023229876425,
+              "tolerance": 0.00045497732112159786,
+              "passed": true
+            },
+            "5.polynomial": {
+              "different": 10982,
+              "elements": 16384,
+              "relative_l2": 0.004572214122733712,
+              "max_abs": 0.015625,
+              "rms": 0.0005475640280444618,
+              "tolerance": 0.001197690518173447,
+              "passed": true
+            },
+            "5.iterate": {
+              "different": 48711,
+              "elements": 65536,
+              "relative_l2": 0.008004201988230748,
+              "max_abs": 0.012451171875,
+              "rms": 0.00023373637535693454,
+              "tolerance": 0.0002921170876504826,
+              "passed": true
+            }
+          },
+          "first_over_in_kernel": null,
+          "first_over_observed": null
+        }
+      }
+    }
+  },
+  "fixed_gradients_sha256": "80e202d1e9327302d28babb3f98fb60d90cc3f7cdd7a84b90c4b9008307758c1",
+  "norm_float64": 298.556596486089
+}
