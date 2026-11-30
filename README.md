@@ -48,6 +48,25 @@ SEG 主表使用独立实例掩码，交叠像素可同时属于多个实例（`
 
 Jittor 的复测命令为 `python evaluate.py --stage SEG --data data/smoke200 --imgsz 640 --batch 2 --device cpu`。PyTorch 使用同一数据目录和该框架的 SEG 最佳权重。[PyTorch 重载命令](reference/pytorch/README.md#运行)
 
+### 训练损失、用时与原始日志
+
+![COCO 20k 四阶段损失。TP、VP、PF 对比分类损失，SEG 对比掩码损失，横轴为训练轮次。](docs/figures/coco20k-loss.png)
+
+图中展示每轮的平均训练损失。文本提示阶段最后一轮的分类损失为 PyTorch **1.2241**、Jittor **1.2289**。实例分割最后一轮的掩码损失分别为 **2.6825** 和 **2.6818**。其他损失项、逐轮验证 AP 和计时均可从下表的日志读取。
+
+| 阶段 | 轮数 | PyTorch 用时（分钟） | Jittor 用时（分钟） | PyTorch 日志 | Jittor 日志 |
+| --- | ---: | ---: | ---: | --- | --- |
+| TP 文本提示 | 30 | 108.8 | 649.4 | [CSV](verification/coco20k-logs/pytorch-TP.csv) | [JSON](verification/coco20k-logs/jittor-TP.json) |
+| VP 视觉提示 | 10 | 57.6 | 120.8 | [CSV](verification/coco20k-logs/pytorch-VP.csv) | [JSON](verification/coco20k-logs/jittor-VP.json) |
+| PF 无提示 | 10 | 16.8 | 68.2 | [CSV](verification/coco20k-logs/pytorch-PF.csv) | [JSON](verification/coco20k-logs/jittor-PF.json) |
+| SEG 实例分割 | 10 | 31.6 | 125.5 | [CSV](verification/coco20k-logs/pytorch-SEG.csv) | [JSON](verification/coco20k-logs/jittor-SEG.json) |
+
+用时取自单卡 A800 正式运行，包含逐轮验证。PyTorch 使用该阶段末行的累计 `time`，Jittor 将各轮的 `seconds` 相加，再换算成分钟。两个训练入口各自计时，包含的数据处理、编译与权重保存开销可能不同。
+
+另有一组 **200 张训练图、200 张验证图**的本地 CPU 实验。两端从同一检测初始化出发，按相同顺序各更新 50 次，每图总损失的全轮均值为 PyTorch **5.4980**、Jittor **5.4940**。权重保存后重新加载，框 AP50–95 相差 0.0846 点，AP50 相差 0.1012 点，后者略超 0.10 点验收容差。[逐批损失与差值图](docs/figures/tp26-cpu-epoch200-loss.png) · [PyTorch 训练日志](verification/tp26-cpu-epoch200-logs/pytorch-train.json) · [Jittor 训练日志](verification/tp26-cpu-epoch200-logs/jittor-train.json) · [重载指标](verification/tp26-cpu-epoch200.json)
+
+在装有 Matplotlib 和 Noto Sans CJK SC 的环境中，运行 `python docs/figures/plot_results.py --loss-only` 可从仓库日志重绘两张损失图。也可用 `--font /path/to/font.ttc` 指定中文字体。
+
 ## 快速开始：在一张图上尝试文本提示
 
 从仓库根目录执行。Linux / WSL2 测试环境为 Python 3.10、Jittor 1.3.11.0 和可用的 C++ 编译器。CUDA 训练实测使用 A800 80 GB、CUDA Toolkit 11.8 和 cuDNN 8。已有 Jittor 环境可以直接从下载权重开始。

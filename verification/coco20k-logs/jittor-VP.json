@@ -1,0 +1,162 @@
+[
+  {
+    "epoch": 1,
+    "seconds": 748.1152328923345,
+    "steps": 1369,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.632181111061573
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.16850231043424002,
+      "metrics/recall(B)": 0.2732561726125676,
+      "metrics/mAP50(B)": 0.1309325522203458,
+      "metrics/mAP50-95(B)": 0.09574847658522158,
+      "fitness": 0.09574847658522158
+    }
+  },
+  {
+    "epoch": 2,
+    "seconds": 720.755484778434,
+    "steps": 1940,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.2642856889367105
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.32825597447858207,
+      "metrics/recall(B)": 0.3415551418132341,
+      "metrics/mAP50(B)": 0.26242690842310584,
+      "metrics/mAP50-95(B)": 0.1921354075604728,
+      "fitness": 0.1921354075604728
+    }
+  },
+  {
+    "epoch": 3,
+    "seconds": 721.522221069783,
+    "steps": 2309,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.1714416160345078
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.3727817809194768,
+      "metrics/recall(B)": 0.3770963591788187,
+      "metrics/mAP50(B)": 0.31708881327548777,
+      "metrics/mAP50-95(B)": 0.2354954289764639,
+      "fitness": 0.2354954289764639
+    }
+  },
+  {
+    "epoch": 4,
+    "seconds": 719.7671830840409,
+    "steps": 2622,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.132527778983116
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.43485723656157027,
+      "metrics/recall(B)": 0.4042232859053579,
+      "metrics/mAP50(B)": 0.376184908737111,
+      "metrics/mAP50-95(B)": 0.2763219022296098,
+      "fitness": 0.2763219022296098
+    }
+  },
+  {
+    "epoch": 5,
+    "seconds": 723.0421025790274,
+    "steps": 2934,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.0949869371771812
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.4520948527771401,
+      "metrics/recall(B)": 0.4231214255359473,
+      "metrics/mAP50(B)": 0.4033282754838986,
+      "metrics/mAP50-95(B)": 0.2950305925825916,
+      "fitness": 0.2950305925825916
+    }
+  },
+  {
+    "epoch": 6,
+    "seconds": 722.8614137768745,
+    "steps": 3247,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.0813491687893868
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.4782193805954069,
+      "metrics/recall(B)": 0.4255143101951678,
+      "metrics/mAP50(B)": 0.41987340720364996,
+      "metrics/mAP50-95(B)": 0.30814391146418285,
+      "fitness": 0.30814391146418285
+    }
+  },
+  {
+    "epoch": 7,
+    "seconds": 724.3558483012021,
+    "steps": 3559,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.067306010377407
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.5004548100893957,
+      "metrics/recall(B)": 0.4224167580399203,
+      "metrics/mAP50(B)": 0.42830712834932283,
+      "metrics/mAP50-95(B)": 0.3144539092890623,
+      "fitness": 0.3144539092890623
+    }
+  },
+  {
+    "epoch": 8,
+    "seconds": 723.6260329559445,
+    "steps": 3872,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.0523278229475022
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.5132828045897245,
+      "metrics/recall(B)": 0.43347346509465695,
+      "metrics/mAP50(B)": 0.4419674258256018,
+      "metrics/mAP50-95(B)": 0.3230610059839206,
+      "fitness": 0.3230610059839206
+    }
+  },
+  {
+    "epoch": 9,
+    "seconds": 721.9533775672317,
+    "steps": 4184,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.0457968150138854
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.5228248920787543,
+      "metrics/recall(B)": 0.43924475554237424,
+      "metrics/mAP50(B)": 0.4494332291303473,
+      "metrics/mAP50-95(B)": 0.3274521401357966,
+      "fitness": 0.3274521401357966
+    }
+  },
+  {
+    "epoch": 10,
+    "seconds": 724.7634026780725,
+    "steps": 4497,
+    "changed_tensors": 62,
+    "train": {
+      "cls": 1.0411122628092766
+    },
+    "metrics": {
+      "metrics/precision(B)": 0.5377944655142977,
+      "metrics/recall(B)": 0.4349020021142181,
+      "metrics/mAP50(B)": 0.4543498277151793,
+      "metrics/mAP50-95(B)": 0.33145848806435746,
+      "fitness": 0.33145848806435746
+    }
+  }
+]

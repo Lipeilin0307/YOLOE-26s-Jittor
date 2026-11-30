@@ -49,6 +49,10 @@
 
 ### 从检测初始化完成一轮训练
 
+![PyTorch 和 Jittor 的单轮逐批每图总损失；下图显示两者的逐批差值。](figures/tp26-cpu-epoch200-loss.png)
+
+图中每一步对应相同的 4 张训练图。两个框架的逐批损失和重载验证输出均保留在仓库内。[单轮原始日志](../verification/tp26-cpu-epoch200-logs/)
+
 这项实验从两端相同的 `init/det.npz` 开始，用冻结清单里的全部 200 张训练图完成 50 次更新，保存 EMA，在新进程中重载，用另外 200 张图验证。上面的三步实验则从已经在 COCO 20k 上训练过的 TP 权重开始。下面的 AP 均按 0–100 计。[单轮配置、平均损失与权重摘要](../verification/tp26-cpu-epoch200.json)
 
 | 指标 | PyTorch | Jittor | Jittor − PyTorch | 对照三步工具的 0.10 点容差 |

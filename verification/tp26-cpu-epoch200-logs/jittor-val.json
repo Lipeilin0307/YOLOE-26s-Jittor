@@ -1,0 +1,11 @@
+{
+  "seen": 200,
+  "metrics": {
+    "metrics/precision(B)": 0.0063237787054042805,
+    "metrics/recall(B)": 0.36700893560665315,
+    "metrics/mAP50(B)": 0.00811399568989112,
+    "metrics/mAP50-95(B)": 0.006035224847678923,
+    "fitness": 0.006035224847678923
+  },
+  "checkpoint_sha256": "9bb94c5294d26101e522e648791cf32c189918bd274e12acfd49ec1adc62b6cf"
+}
