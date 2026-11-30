@@ -17,9 +17,16 @@ def update_digest(digest, batch):
 
 
 def freeze(data, run, output, seed=None):
-    previous = json.loads(run.read_bytes())
-    seed = previous["seed"] if seed is None else seed
-    cfg = dict(previous["config"], data=str(data), stage="TP", workers=2, smoke=True, epochs=1, seed=seed)
+    if run is None:
+        splits = json.loads((data / "split.json").read_bytes())["splits"]
+        config = dict(size=320, batch=4, train_sha=splits["train"]["manifest_sha256"],
+                      val_sha=splits["val"]["manifest_sha256"])
+        default_seed = 20261121
+    else:
+        previous = json.loads(run.read_bytes())
+        config, default_seed = previous["config"], previous["seed"]
+    seed = default_seed if seed is None else seed
+    cfg = dict(config, data=str(data), stage="TP", workers=2, smoke=True, epochs=1, seed=seed)
     if (cfg["size"], cfg["batch"]) != (320, 4):
         raise ValueError("Expected size 320, batch 4")
     output.mkdir(parents=True, exist_ok=True)
@@ -62,7 +69,7 @@ def batches(root, split):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("data", "run", "out"):
-        parser.add_argument("--" + key, type=Path, required=True)
+        parser.add_argument("--" + key, type=Path, required=key != "run")
     parser.add_argument("--seed", type=int)
     args = parser.parse_args()
     freeze(args.data, args.run, args.out, args.seed)
