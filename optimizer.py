@@ -64,13 +64,21 @@ def muon_transposes(params, spec):
     return flips
 
 
+def muon_denominator(x):
+    # A serial FP32 reduction on large CPU matrices can cross a BF16 rounding
+    # boundary. Reduce in FP64, then retain the two BF16 casts used by MuSGD.
+    squared_norm = (x*x).sum() if jt.flags.use_cuda else x.float64().sqr().sum()
+    norm = rounded_bfloat16(squared_norm.sqrt().float32())
+    return rounded_bfloat16(norm + 1e-7)
+
+
 def orthogonal(grad, transpose=None):
     shape=tuple(grad.shape); x=grad.reshape(shape[0],-1)
     flip=x.shape[0]>x.shape[1] if transpose is None else transpose
     # Match the reference Newton-Schulz accumulator precision at iteration boundaries.
     # GEMMs accumulate in float and keep the bfloat16-rounded result.
     bf=rounded_bfloat16
-    x=bf(x); x=bf(x/bf(bf((x*x).sum().sqrt())+1e-7))
+    x=bf(x); x=bf(x/muon_denominator(x))
     if flip: x=x.transpose(0,1)
     for _ in range(5):
         a=bf(x@x.transpose(0,1))
